@@ -115,6 +115,10 @@
         body: JSON.stringify(payload)
       }).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (data) {
+        /* FormSubmit answers 200 even when it did not deliver (e.g. form not activated). */
+        if (!data || String(data.success) !== 'true') throw new Error(data && data.message || 'Not delivered');
         step2.hidden = true;
         form.querySelector('[data-done-text]').textContent =
           'We\u2019ll check ' + payload.business + ' in ' + payload.suburb +
