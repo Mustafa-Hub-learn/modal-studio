@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Modal Studio: design tokens (v2, 2026-12-14). Locked palette: Yellow.
+   World: "The Shopfront Poster". White stock, Flat-pack Yellow hits, poster ink.
+   Fonts: Anton (display), Hanken Grotesk (text). Self-host for production.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour primitives ------------------------------------------------ */
+  --ms-white:      #FFFFFF; /* Stock White: default ground, input wells */
+  --ms-off-white:  #F3F2EE; /* Off-white: alternate section ground */
+  --ms-yellow:     #FFD21F; /* Flat-pack Yellow: brand, actions, headline hits (ink on it 12.9:1) */
+  --ms-ink:        #121212; /* Poster Ink: text, rules, inverse ground */
+  --ms-ink-soft:   #45413A; /* Faded Ink: secondary text (10.4:1 white, 7.2:1 yellow) */
+  --ms-ink-mute:   #8A847A; /* Worn Ink: disabled borders, decoration only */
+  --ms-stock-soft: #D6D3CC; /* Faded Stock: secondary text on ink (11:1) */
+  --ms-red:        #D42A1E; /* Alarm Red: health-check "Urgent", errors (white on it 5.1:1) */
+  --ms-red-deep:   #B8170F; /* Error text on white (6.1:1) */
+  --ms-green:      #1E7A49; /* Health: Good (white on it 5.4:1) */
+  --ms-orange:     #F28C00; /* Health: Fix soon (ink on it 8:1); kept distinct from brand yellow */
+
+  /* ---- Semantic roles --------------------------------------------------- */
+  --ms-bg:           var(--ms-white);
+  --ms-bg-alt:       var(--ms-off-white);
+  --ms-fg:           var(--ms-ink);
+  --ms-fg-soft:      var(--ms-ink-soft);
+  --ms-accent:       var(--ms-yellow);
+  --ms-on-accent:    var(--ms-ink);   /* text on yellow is always ink */
+  --ms-rule:         var(--ms-ink);
+  --ms-focus:        var(--ms-ink);   /* yellow is invisible as a ring on white */
+  --ms-selection-bg: var(--ms-yellow);
+  --ms-selection-fg: var(--ms-ink);
+
+  /* Status (health check). Never colour alone: always paired with a word and icon. */
+  --ms-status-good: var(--ms-green);
+  --ms-status-warn: var(--ms-orange);
+  --ms-status-bad:  var(--ms-red);
+
+  /* ---- Typography ------------------------------------------------------- */
+  --ms-font-display: "Anton", "Bebas Neue", "Oswald", Impact, sans-serif;
+  --ms-font-text:    "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  --ms-type-mega:     clamp(4.5rem, 14.5vw, 13.5rem);
+  --ms-type-display:  clamp(3.25rem, 9vw, 8rem);
+  --ms-type-headline: clamp(2.25rem, 5vw, 4rem);
+  --ms-type-title:    clamp(1.5rem, 2.6vw, 2.125rem);
+  --ms-type-lede:     clamp(1.25rem, 1.6vw, 1.5rem);
+  --ms-type-body:     1.0625rem;
+  --ms-type-small:    0.9375rem;
+  --ms-type-label:    0.8125rem;
+
+  --ms-leading-display: 0.88;
+  --ms-leading-title:   1.0;
+  --ms-leading-body:    1.5;
+  --ms-tracking-display: -0.005em;
+  --ms-tracking-label:   0.08em;
+  --ms-measure:          68ch;
+
+  /* ---- Space (4px base) ------------------------------------------------- */
+  --ms-space-1: 0.25rem;
+  --ms-space-2: 0.5rem;
+  --ms-space-3: 0.75rem;
+  --ms-space-4: 1rem;
+  --ms-space-5: 1.5rem;
+  --ms-space-6: 2rem;
+  --ms-space-7: 3rem;
+  --ms-space-8: 4rem;
+  --ms-space-9: 6rem;
+  --ms-space-10: 8rem;
+  --ms-gutter:  clamp(1.25rem, 3.4vw, 3rem);
+  --ms-section: clamp(4rem, 10vw, 9rem);
+  --ms-max:     1440px;
+
+  /* ---- Shape ------------------------------------------------------------ */
+  --ms-radius:     0;
+  --ms-rule-heavy: 3px;
+  --ms-rule-light: 1.5px;
+  --ms-stamp-tilt: -4deg;
+
+  /* ---- Motion ----------------------------------------------------------- */
+  --ms-ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ms-ease-in-out:  cubic-bezier(0.65, 0, 0.35, 1);
+  --ms-ease-stamp:   cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ms-dur-instant:  90ms;
+  --ms-dur-quick:    180ms;
+  --ms-dur-base:     320ms;
+  --ms-dur-slow:     640ms;
+  --ms-dur-reveal:   900ms;
+  --ms-stagger:      80ms;
+  --ms-ticker-speed: 38s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ms-dur-quick: 1ms;
+    --ms-dur-base: 1ms;
+    --ms-dur-slow: 1ms;
+    --ms-dur-reveal: 1ms;
+    --ms-stagger: 0ms;
+  }
+}

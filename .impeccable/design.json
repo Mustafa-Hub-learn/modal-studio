@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T21:15:56",
+  "title": "Design System: Modal Studio",
+  "extensions": {
+    "colorMeta": {
+      "flat-pack-yellow": {
+        "role": "primary",
+        "displayName": "Flat-pack Yellow",
+        "canonical": "#FFD21F",
+        "tonalRamp": [
+          "#FFD21F",
+          "#F4C300"
+        ]
+      },
+      "stock-white": {
+        "role": "neutral",
+        "displayName": "Stock White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#FFFFFF",
+          "#F3F2EE"
+        ]
+      },
+      "poster-ink": {
+        "role": "neutral",
+        "displayName": "Poster Ink",
+        "canonical": "#121212",
+        "tonalRamp": [
+          "#D6D3CC",
+          "#8A847A",
+          "#45413A",
+          "#121212"
+        ]
+      },
+      "status-good": {
+        "role": "status",
+        "displayName": "Good",
+        "canonical": "#1E7A49"
+      },
+      "status-warn": {
+        "role": "status",
+        "displayName": "Fix soon",
+        "canonical": "#F28C00"
+      },
+      "status-bad": {
+        "role": "status",
+        "displayName": "Urgent",
+        "canonical": "#D42A1E"
+      }
+    },
+    "typographyMeta": {
+      "mega": {
+        "displayName": "Mega",
+        "purpose": "Hero stack and closing call to action only. Uppercase Anton."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Section openers. One line is the hit."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Channel rows, sub-sections."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Scorecard and small headings."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "One explanatory paragraph under a headline, max 36ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, max 68ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, field labels, chips. Never an eyebrow above a heading."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Reveals, settles, arrow nudges."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Ink floods and wipes on hover."
+      },
+      {
+        "name": "ease-stamp",
+        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "purpose": "The stamp's single overshoot. Nowhere else."
+      },
+      {
+        "name": "dur-quick",
+        "value": "180ms",
+        "purpose": "Colour and state changes."
+      },
+      {
+        "name": "dur-base",
+        "value": "320ms",
+        "purpose": "Hover floods, underline draws."
+      },
+      {
+        "name": "dur-slow",
+        "value": "640ms",
+        "purpose": "Stamp drop."
+      },
+      {
+        "name": "dur-reveal",
+        "value": "900ms",
+        "purpose": "Headline line paste."
+      },
+      {
+        "name": "stagger",
+        "value": "80ms",
+        "purpose": "Between headline lines and list rows."
+      },
+      {
+        "name": "ticker",
+        "value": "38s linear infinite",
+        "purpose": "Channel ticker loop; stopped under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "480px"
+      },
+      {
+        "name": "stack",
+        "value": "760px"
+      },
+      {
+        "name": "nav",
+        "value": "860px"
+      },
+      {
+        "name": "columns",
+        "value": "960px"
+      },
+      {
+        "name": "max",
+        "value": "1440px"
+      }
+    ],
+    "variants": {
+      "yellow-on-white": {
+        "default": true,
+        "selector": ":root",
+        "summary": "White ground, yellow as blocks, ink text."
+      },
+      "full-yellow": {
+        "selector": "html[data-palette=\"full\"]",
+        "file": "design-system/palettes.css",
+        "summary": "Yellow ground; white splash for headline hits (ink outline), stamps, ticker, logo block; ink primary buttons; ink closing section."
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Flat-pack Yellow action, ink label; ink floods in on hover and the label turns yellow. The main call to action. Ink fill in Full Yellow.",
+      "html": "<a class=\"ms-btn\" href=\"#\">Check my business<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12h16M13 5l7 7-7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.75\" stroke-linecap=\"square\"/></svg></a>",
+      "css": ".ms-nav .ms-btn--sm { font-size: 0.75rem; padding: 0.6em 0.8em; white-space: nowrap; }\n.ms-btn { --btn-bg: var(--ms-yellow); --btn-fg: var(--ms-ink); --btn-border: var(--ms-ink); --btn-wipe: var(--ms-ink); --btn-fg-hover: var(--ms-yellow); position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 52px; padding: 0.85em 1.5em; background: var(--btn-bg); color: var(--btn-fg); border: var(--ms-rule-heavy) solid var(--btn-border); border-radius: var(--ms-radius); font: 800 1.0625rem/1 var(--ms-font-text); text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; cursor: pointer; transition: color var(--ms-dur-base) var(--ms-ease-in-out), border-color var(--ms-dur-base) var(--ms-ease-in-out); }\n.ms-btn::before { /* ink flood: fills from the left on hover, drains right on leave */ content: \"\"; position: absolute; inset: 0; z-index: -1; background: var(--btn-wipe); transform: scaleX(0); transform-origin: right; transition: transform var(--ms-dur-base) var(--ms-ease-in-out); }\n.ms-btn:hover::before { transform: scaleX(1); transform-origin: left; }\n.ms-btn:hover { color: var(--btn-fg-hover); }\n.ms-btn:active { transform: translateY(1px); }\n.ms-btn svg { width: 1.1em; height: 1.1em; transition: transform var(--ms-dur-base) var(--ms-ease-out); }\n.ms-btn:hover svg { transform: translateX(4px); }\n.ms-btn--ink { --btn-bg: var(--ms-ink); --btn-fg: var(--ms-white); --btn-wipe: var(--ms-yellow); --btn-fg-hover: var(--ms-ink); }\n.ms-btn--line { --btn-bg: transparent; --btn-fg: var(--ms-ink); --btn-wipe: var(--ms-ink); --btn-fg-hover: var(--ms-white); }\n.ms-section--ink .ms-btn { --btn-border: var(--ms-yellow); --btn-wipe: var(--ms-white); --btn-fg-hover: var(--ms-ink); }\n.ms-section--ink .ms-btn--line { --btn-fg: var(--ms-white); --btn-border: var(--ms-white); }\n.ms-section--yellow .ms-btn { --btn-bg: var(--ms-ink); --btn-fg: var(--ms-yellow); --btn-wipe: var(--ms-white); --btn-fg-hover: var(--ms-ink); }\n.ms-btn--sm { min-height: 40px; padding: 0.6em 1.05em; font-size: 0.875rem; }\n.ms-btn--lg { min-height: 64px; padding: 1em 1.9em; font-size: 1.25rem; }\n.ms-btn[disabled], .ms-btn[aria-disabled=\"true\"] { --btn-bg: var(--ms-off-white); --btn-fg: var(--ms-ink-soft); --btn-border: var(--ms-ink-mute); --btn-wipe: var(--ms-off-white); --btn-fg-hover: var(--ms-ink-soft); cursor: not-allowed; }\n.ms-btn[aria-busy=\"true\"] { pointer-events: none; }\n.ms-btn[aria-busy=\"true\"] .ms-btn__text::after { content: \"\"; display: inline-block; width: 0.9em; height: 3px; margin-left: 0.5em; vertical-align: middle; background: currentColor; animation: ms-busy 900ms var(--ms-ease-in-out) infinite; transform-origin: left; }\n.ms-checkbar .ms-btn { border: 0; min-height: 72px; font-size: 1.125rem; padding-inline: 1.8em; }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Secondary action: ink with white label, floods yellow on hover.",
+      "html": "<a class=\"ms-btn ms-btn--ink\" href=\"#\">See how it works</a>",
+      "css": ".ms-btn--ink { --btn-bg: var(--ms-ink); --btn-fg: var(--ms-white); --btn-wipe: var(--ms-yellow); --btn-fg-hover: var(--ms-ink); }"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Tertiary action with 3px ink frame, floods ink.",
+      "html": "<a class=\"ms-btn ms-btn--line\" href=\"#\">Our process</a>",
+      "css": ".ms-btn--line { --btn-bg: transparent; --btn-fg: var(--ms-ink); --btn-wipe: var(--ms-ink); --btn-fg-hover: var(--ms-white); }\n.ms-section--ink .ms-btn--line { --btn-fg: var(--ms-white); --btn-border: var(--ms-white); }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled white input; yellow-and-ink focus bar; red border and plain-language error when invalid.",
+      "html": "<div class=\"ms-field\"><label class=\"ms-field__label\" for=\"x\">Suburb</label><input class=\"ms-input\" id=\"x\" aria-invalid=\"true\" value=\"Brunswik\"><span class=\"ms-field__error\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3L2 21h20L12 3z\" fill=\"currentColor\"/><path d=\"M12 10v5M12 17.2v.6\" stroke=\"#F2EDE4\" stroke-width=\"2.4\"/></svg>We couldn't find that suburb. Check the spelling, or try a postcode.</span></div>",
+      "css": ".ms-field { display: grid; gap: var(--ms-space-2); }\n.ms-field__label { font: 800 var(--ms-type-label)/1.2 var(--ms-font-text); text-transform: uppercase; letter-spacing: var(--ms-tracking-label); }\n.ms-input { width: 100%; min-height: 60px; padding: 0.8em 1em; background: var(--ms-white); color: var(--ms-ink); border: var(--ms-rule-heavy) solid var(--ms-ink); border-radius: var(--ms-radius); font: 500 1.1875rem/1.2 var(--ms-font-text); transition: box-shadow var(--ms-dur-quick) var(--ms-ease-out), background var(--ms-dur-quick) var(--ms-ease-out); }\n.ms-input::placeholder { color: var(--ms-ink-soft); opacity: 1; }\n.ms-input:hover { background: #FFFDF2; }\n.ms-input:focus { outline: none; background: #FFFDF2; box-shadow: inset 0 -8px 0 var(--ms-yellow), inset 0 -10px 0 var(--ms-ink); }\n.ms-input[aria-invalid=\"true\"] { border-color: var(--ms-red-deep); box-shadow: inset 0 -6px 0 var(--ms-red); }\n.ms-input:disabled { background: var(--ms-off-white); color: var(--ms-ink-soft); border-color: var(--ms-ink-mute); }\n.ms-field__hint { font-size: var(--ms-type-small); color: var(--ms-fg-soft); }\n.ms-field__error { display: flex; gap: 0.4em; align-items: center; font-size: var(--ms-type-small); font-weight: 700; color: var(--ms-red-deep); }\n.ms-field__error svg { width: 1.1em; height: 1.1em; flex: none; }\n.ms-checkbar .ms-input { border: 0; border-right: var(--ms-rule-heavy) solid var(--ms-ink); min-height: 72px; }\n.ms-checkbar .ms-input { border-right: 0; border-bottom: var(--ms-rule-heavy) solid var(--ms-ink); }"
+    },
+    {
+      "name": "Check Bar",
+      "kind": "custom",
+      "refersTo": "input",
+      "description": "The free health-check form welded into one bar. Primary conversion, first viewport.",
+      "html": "<form class=\"ms-checkbar\"><input class=\"ms-input\" placeholder=\"Business name\" aria-label=\"Business name\"><input class=\"ms-input\" placeholder=\"Suburb or postcode\" aria-label=\"Suburb\"><button class=\"ms-btn\" type=\"submit\">Check my business<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12h16M13 5l7 7-7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.75\" stroke-linecap=\"square\"/></svg></button></form>",
+      "css": ".ms-checkbar { display: grid; grid-template-columns: 1fr 1fr auto; border: var(--ms-rule-heavy) solid var(--ms-ink); background: var(--ms-white); }\n.ms-checkbar .ms-input { border: 0; border-right: var(--ms-rule-heavy) solid var(--ms-ink); min-height: 72px; }\n.ms-checkbar .ms-btn { border: 0; min-height: 72px; font-size: 1.125rem; padding-inline: 1.8em; }\n.ms-checkbar { grid-template-columns: 1fr; }\n.ms-checkbar .ms-input { border-right: 0; border-bottom: var(--ms-rule-heavy) solid var(--ms-ink); }"
+    },
+    {
+      "name": "Stamp",
+      "kind": "chip",
+      "refersTo": "stamp",
+      "description": "Rotated yellow tag with ink frame, one per viewport, overlapping an edge or photo. White in Full Yellow.",
+      "html": "<span class=\"ms-stamp\">Every channel</span>",
+      "css": ".ms-stamp { display: inline-block; background: var(--ms-yellow); color: var(--ms-ink); outline: 3px solid var(--ms-ink); outline-offset: -3px; font: 400 clamp(1.25rem, 2.2vw, 2rem)/1 var(--ms-font-display); text-transform: uppercase; letter-spacing: 0.01em; padding: 0.45em 0.7em 0.4em; transform: rotate(var(--ms-stamp-tilt)); }\n.ms-stamp--ink { background: var(--ms-ink); color: var(--ms-yellow); }\n.ms-stamp--white { background: var(--ms-white); color: var(--ms-ink); }\n.ms-stamp--flat { transform: none; }\n.ms-section--yellow .ms-stamp { background: var(--ms-ink); color: var(--ms-yellow); }\n.js .ms-stamp[data-stamp] { opacity: 0; transform: rotate(var(--ms-stamp-tilt)) scale(1.35); transition: opacity var(--ms-dur-quick) linear, transform var(--ms-dur-slow) var(--ms-ease-stamp); }\n.js .ms-stamp[data-stamp].is-in { opacity: 1; transform: rotate(var(--ms-stamp-tilt)) scale(1); }\n.js .ms-reveal-lines > * > span, .js .ms-stamp[data-stamp], .js .ms-score[data-flip] .ms-status { transform: none; opacity: 1; clip-path: none; }\n.js .ms-stamp[data-stamp] { transform: rotate(var(--ms-stamp-tilt)); }"
+    },
+    {
+      "name": "Health-check Scorecard",
+      "kind": "custom",
+      "refersTo": "status-good",
+      "description": "Signature proof component: channel, finding, status word + colour + icon. Label examples.",
+      "html": "<div class=\"ms-score\"><div class=\"ms-score__head\"><span class=\"ms-title\">Example Bakery · Brunswick</span><span class=\"ms-label\">Example</span></div><div class=\"ms-score__row\"><div><span class=\"ms-score__channel\">Website</span><span class=\"ms-score__note\">Loads fast, clear call to action.</span></div><span class=\"ms-status ms-status--good\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12.5l5 5L20 6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"square\"/></svg>Good</span></div><div class=\"ms-score__row\"><div><span class=\"ms-score__channel\">Google profile</span><span class=\"ms-score__note\">No photos since March.</span></div><span class=\"ms-status ms-status--warn\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3L2 21h20L12 3z\" fill=\"currentColor\"/><path d=\"M12 10v5M12 17.2v.6\" stroke=\"#F2EDE4\" stroke-width=\"2.4\"/></svg>Fix soon</span></div><div class=\"ms-score__row\"><div><span class=\"ms-score__channel\">AI answers</span><span class=\"ms-score__note\">Not named for local bakeries.</span></div><span class=\"ms-status ms-status--bad\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5.5 5.5l13 13M18.5 5.5l-13 13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"square\"/></svg>Not listed</span></div></div>",
+      "css": ".ms-score { border: var(--ms-rule-heavy) solid var(--ms-ink); background: var(--ms-white); color: var(--ms-ink); }\n.ms-score__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--ms-space-4); padding: var(--ms-space-4) var(--ms-space-5); background: var(--ms-ink); color: var(--ms-yellow); }\n.ms-score__head .ms-title { font-size: clamp(1.375rem, 2.2vw, 1.75rem); }\n.ms-score__row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--ms-space-4); padding: var(--ms-space-4) var(--ms-space-5); border-top: var(--ms-rule-light) solid var(--ms-ink); }\n.ms-score__row:first-of-type { border-top: 0; }\n.ms-score__channel { font: 400 clamp(1.5rem, 2.4vw, 2rem)/1 var(--ms-font-display); text-transform: uppercase; }\n.ms-score__note { display: block; margin-top: 0.3em; font-size: var(--ms-type-small); color: var(--ms-ink-soft); }\n.ms-status { display: inline-flex; align-items: center; gap: 0.5em; min-width: 9.5em; justify-content: center; padding: 0.55em 0.9em; font: 800 var(--ms-type-label)/1 var(--ms-font-text); text-transform: uppercase; letter-spacing: var(--ms-tracking-label); }\n.ms-status svg { width: 1.15em; height: 1.15em; }\n.ms-status--good { background: var(--ms-status-good); color: #fff; }\n.ms-status--warn { background: var(--ms-status-warn); color: var(--ms-ink); }\n.ms-status--bad { background: var(--ms-status-bad); color: #fff; }\n.ms-score__foot { padding: var(--ms-space-3) var(--ms-space-5); border-top: var(--ms-rule-heavy) solid var(--ms-ink); font-size: var(--ms-type-small); color: var(--ms-ink-soft); }\n.js .ms-score[data-flip] .ms-status { clip-path: inset(0 0 100% 0); transition: clip-path var(--ms-dur-base) var(--ms-ease-out); transition-delay: calc(300ms + var(--i, 0) * 140ms); }\n.js .ms-score[data-flip].is-in .ms-status { clip-path: inset(0 0 0 0); }\n.js .ms-reveal-lines > * > span, .js .ms-stamp[data-stamp], .js .ms-score[data-flip] .ms-status { transform: none; opacity: 1; clip-path: none; }"
+    },
+    {
+      "name": "Channel Row",
+      "kind": "custom",
+      "refersTo": "button-primary",
+      "description": "Services as full-width poster rows; yellow field wipes in on hover with ink text.",
+      "html": "<ul class=\"ms-channels\"><li class=\"ms-channel\"><a href=\"#\"><span class=\"ms-channel__name\">Website</span><span class=\"ms-channel__desc\">Fast, clear sites that turn a visit into a call or a booking.</span><span class=\"ms-channel__arrow\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12h16M13 5l7 7-7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.75\" stroke-linecap=\"square\"/></svg></span></a></li></ul>",
+      "css": ".ms-channels { list-style: none; margin: 0; padding: 0; border-top: var(--ms-rule-heavy) solid currentColor; }\n.ms-channel { border-bottom: var(--ms-rule-heavy) solid currentColor; }\n.ms-channel a { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: var(--ms-space-5); align-items: center; padding: var(--ms-space-5) 0; color: inherit; text-decoration: none; transition: color var(--ms-dur-quick); }\n.ms-channel a::before { content: \"\"; position: absolute; inset: 0 calc(var(--ms-gutter) * -1); z-index: -1; background: var(--ms-yellow); clip-path: inset(0 100% 0 0); transition: clip-path var(--ms-dur-base) var(--ms-ease-in-out); }\n.ms-channel a:hover, .ms-channel a:focus-visible { color: var(--ms-ink); }\n.ms-channel a:hover::before, .ms-channel a:focus-visible::before { clip-path: inset(0 0 0 0); }\n.ms-channel a:hover .ms-channel__desc, .ms-channel a:focus-visible .ms-channel__desc { color: var(--ms-ink); }\n.ms-channel__name { font: 400 var(--ms-type-headline)/0.95 var(--ms-font-display); text-transform: uppercase; }\n.ms-channel__desc { color: var(--ms-fg-soft); max-width: 44ch; transition: color var(--ms-dur-quick); }\n.ms-channel__arrow { width: 44px; height: 44px; transition: transform var(--ms-dur-base) var(--ms-ease-out); }\n.ms-channel a:hover .ms-channel__arrow { transform: translateX(6px) rotate(-45deg); }\n.ms-channel a { grid-template-columns: 1fr auto; }\n.ms-channel__desc { grid-column: 1 / -1; grid-row: 2; }"
+    },
+    {
+      "name": "Ticker",
+      "kind": "custom",
+      "refersTo": "stamp",
+      "description": "Continuous yellow channel-name band with ink squares (white band in Full Yellow); decorative, pauses on hover, static under reduced motion.",
+      "html": "<div class=\"ms-ticker\" aria-hidden=\"true\"><div class=\"ms-ticker__track\"><span class=\"ms-ticker__item\">Website</span><span class=\"ms-ticker__item\">Google profile</span><span class=\"ms-ticker__item\">Social</span><span class=\"ms-ticker__item\">AI answers</span><span class=\"ms-ticker__item\">Website</span><span class=\"ms-ticker__item\">Google profile</span><span class=\"ms-ticker__item\">Social</span><span class=\"ms-ticker__item\">AI answers</span></div></div>",
+      "css": ".ms-ticker { overflow: hidden; border-block: var(--ms-rule-heavy) solid var(--ms-ink); background: var(--ms-yellow); color: var(--ms-ink); }\n.ms-ticker__track { display: flex; width: max-content; animation: ms-ticker var(--ms-ticker-speed) linear infinite; }\n.ms-ticker:hover .ms-ticker__track { animation-play-state: paused; }\n.ms-ticker__item { display: inline-flex; align-items: center; gap: 0.6em; padding: 0.35em 0.6em; font: 400 clamp(1.75rem, 3.4vw, 3rem)/1 var(--ms-font-display); text-transform: uppercase; white-space: nowrap; }\n.ms-ticker__item::after { content: \"\"; width: 0.42em; height: 0.42em; background: var(--ms-ink); margin-left: 0.6em; }\n.ms-ticker__track { animation: none; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Logo lockup, links with yellow-and-ink draw-on underline, small primary button.",
+      "html": "<nav class=\"ms-nav\"><a class=\"ms-logo\" href=\"#\"><span class=\"ms-logo__mark\" aria-hidden=\"true\">M</span>Modal Studio</a><ul class=\"ms-nav__links\"><li><a href=\"#\">Services</a></li><li><a href=\"#\" aria-current=\"page\">Health check</a></li><li><a href=\"#\">How we work</a></li></ul><a class=\"ms-btn ms-btn--sm\" href=\"#\">Free health check</a></nav>",
+      "css": ".ms-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--ms-space-5); padding-block: var(--ms-space-5); }\n.ms-nav__links { display: flex; gap: var(--ms-space-6); list-style: none; margin: 0; padding: 0; }\n.ms-nav__links a { color: inherit; text-decoration: none; font-weight: 600; position: relative; padding-block: var(--ms-space-1); }\n.ms-nav__links a::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: -2px; height: 5px; background: var(--ms-yellow); box-shadow: inset 0 -2px 0 var(--ms-ink); transform: scaleX(0); transform-origin: right; transition: transform var(--ms-dur-base) var(--ms-ease-out); }\n.ms-nav__links a:hover::after, .ms-nav__links a[aria-current=\"page\"]::after { transform: scaleX(1); transform-origin: left; }\n.ms-nav__toggle { display: none; }\n.ms-nav__links { display: none; }\n.ms-nav__toggle { display: inline-flex; }\n.ms-nav { gap: var(--ms-space-3); }\n.ms-nav .ms-logo { font-size: 1.375rem; }\n.ms-nav .ms-btn--sm { font-size: 0.75rem; padding: 0.6em 0.8em; white-space: nowrap; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Shopfront Poster",
+    "overview": "Modal Studio speaks like a poster pasted on a Melbourne shopfront: giant condensed capitals, white stock, black ink and solid blocks of flat-pack yellow. Loud for a second, then plain. Flat and printed: no shadows, gradients, glass or rounded corners. Structure from 3px ink rules, section-wide colour fields and type scale. Two versions: Yellow on White (default) and Full Yellow, where white becomes the splash. Motion is print-shop: pasted lines, a slapped stamp, ink floods.",
+    "keyCharacteristics": [
+      "Stacked Anton caps with one hit line (ink on yellow slab; outlined white in Full Yellow)",
+      "White stock, ink rules, square corners, no shadows",
+      "Yellow as solid blocks, never text on white",
+      "Services as poster rows, not cards",
+      "Health-check scorecard as signature proof",
+      "Working health-check form in the first viewport"
+    ],
+    "rules": [
+      {
+        "name": "The One Hit Rule",
+        "body": "In a headline stack exactly one line is the hit: the one carrying the promise.",
+        "section": "colors"
+      },
+      {
+        "name": "The Block Not Fleck Rule",
+        "body": "Yellow commits as solid blocks; never dots, hairlines or text on white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Talks Rule",
+        "body": "Text is ink on every ground except ink sections. Yellow and white are grounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shout Then Explain Rule",
+        "body": "Every block is one Anton statement then Hanken explanation.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Print Rule",
+        "body": "Stand out with a colour field, thicker rule or bigger size, never a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do stack headlines in Anton caps with exactly one hit line.",
+      "Do put the working health-check form in the first viewport.",
+      "Do use real owner photos cropped hard into rectangles.",
+      "Do separate with 3px ink rules and colour fields.",
+      "Do use Bruised Red for red text under 24px on paper.",
+      "Do label every example."
+    ],
+    "donts": [
+      "Don't use rounded corners, shadows, gradients or glass.",
+      "Don't use grids of equal icon cards for services.",
+      "Don't use eyebrow labels or section numbers.",
+      "Don't use AI sparkle, robots or glowing tech (Irithal's world).",
+      "Don't invent results, logos, testimonials or prices.",
+      "Don't use more than one stamp per viewport, or yellow text on white."
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Modal Studio landing page. Page layout only; every component comes from
+   design-system/components.css. Version: Yellow on White.
+   ========================================================================== */
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--ms-space-5); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { overflow-x: clip; }
+
+/* ---- Header ---------------------------------------------------------- */
+.lp-header { border-bottom: var(--ms-rule-heavy) solid var(--ms-ink); }
+
+/* ---- Hero ------------------------------------------------------------ */
+.lp-hero {
+  display: grid; gap: var(--ms-space-6) var(--ms-space-8);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "lede" "bar" "card";
+  padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3rem, 6vw, 5rem);
+}
+.lp-hero__title { grid-area: head; font-size: clamp(4rem, 9.4vw, 9.25rem); }
+.lp-hero__lede { grid-area: lede; align-self: start; max-width: 40ch; }
+.lp-hero__lede strong { font-weight: 700; }
+.lp-hero__bar { grid-area: bar; }
+.lp-hero__card { grid-area: card; position: relative; }
+.lp-hero__stamp { position: absolute; z-index: 2; top: -1.1rem; right: -0.4rem; }
+@media (min-width: 960px) {
+  .lp-hero {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    grid-template-areas: "head card" "lede card" "bar bar";
+  }
+  .lp-hero__card { align-self: end; }
+  .lp-hero__stamp { top: auto; bottom: calc(100% - 1.2rem); right: auto; left: -2.6rem; }
+}
+.lp-bar-note { margin: var(--ms-space-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--ms-space-2) var(--ms-space-5); }
+.lp-bar-note span { display: inline-flex; align-items: center; gap: 0.45em; }
+.lp-bar-note svg { width: 1em; height: 1em; color: var(--ms-green); }
+
+/* Live scorecard name: updates as the visitor types (no motion per keystroke) */
+.lp-score-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ms-score__head { min-width: 0; }
+
+/* Two-step check bar */
+.lp-check { position: relative; }
+.lp-check .ms-field__error { margin-top: var(--ms-space-2); }
+.lp-check__step2 { grid-template-columns: 1fr auto; }
+.lp-check__step2[hidden], .lp-check__done[hidden], .lp-check__step1[hidden] { display: none; }
+.lp-check__done { border: var(--ms-rule-heavy) solid var(--ms-ink); background: var(--ms-yellow); color: var(--ms-ink); padding: var(--ms-space-5); display: grid; gap: var(--ms-space-2); }
+.lp-check__done .ms-title { font-size: clamp(1.5rem, 2.6vw, 2.125rem); }
+.lp-check__done p { margin: 0; max-width: 60ch; }
+.lp-check__back { justify-self: start; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+@media (max-width: 760px) { .lp-check__step2 { grid-template-columns: 1fr; } }
+
+/* ---- Section heads --------------------------------------------------- */
+.lp-head { display: grid; gap: var(--ms-space-5); margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.lp-head p { margin: 0; }
+@media (min-width: 960px) {
+  .lp-head { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; gap: var(--ms-space-8); }
+}
+
+/* ---- The path: Found / Chosen / Kept ---------------------------------
+   One hit at a time: the yellow slab wipes onto whichever row is in the
+   middle of the viewport, and off the one it left. */
+.lp-path { list-style: none; margin: 0; padding: 0; border-top: var(--ms-rule-heavy) solid var(--ms-ink); }
+.lp-path__row {
+  display: grid; gap: var(--ms-space-3) var(--ms-space-8); align-items: center;
+  padding-block: clamp(1.5rem, 3vw, 2.5rem); border-bottom: var(--ms-rule-heavy) solid var(--ms-ink);
+}
+@media (min-width: 860px) { .lp-path__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
+.lp-path__word { margin: 0; }
+.lp-path__word > span { position: relative; isolation: isolate; display: inline-block; padding: 0.06em 0.12em 0; margin-left: -0.12em; line-height: 0.92; }
+.lp-path__word > span::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ms-yellow);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--ms-dur-slow) var(--ms-ease-in-out);
+}
+.lp-path__row.is-active .lp-path__word > span::before { clip-path: inset(0 0 0 0); }
+.no-js .lp-path__row:first-child .lp-path__word > span::before { clip-path: inset(0 0 0 0); }
+.lp-path__body p { margin: 0 0 var(--ms-space-3); max-width: 46ch; font-size: var(--ms-type-lede); line-height: 1.38; }
+.lp-path__chans { display: flex; flex-wrap: wrap; gap: var(--ms-space-2); list-style: none; margin: 0; padding: 0; }
+.lp-path__chans li { border: var(--ms-rule-light) solid var(--ms-ink); padding: 0.4em 0.7em; font: 800 var(--ms-type-label)/1 var(--ms-font-text); text-transform: uppercase; letter-spacing: var(--ms-tracking-label); }
+
+/* ---- The check: three steps (the order matters, so it is shown) ------ */
+.lp-steps { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: var(--ms-rule-heavy) solid var(--ms-ink); }
+@media (min-width: 860px) { .lp-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.lp-step { padding: var(--ms-space-5) 0; border-bottom: var(--ms-rule-light) solid var(--ms-ink); display: grid; gap: var(--ms-space-3); align-content: start; }
+@media (min-width: 860px) {
+  .lp-step { border-bottom: 0; padding: var(--ms-space-5) var(--ms-space-6) 0 0; }
+  .lp-step + .lp-step { border-left: var(--ms-rule-light) solid var(--ms-ink); padding-left: var(--ms-space-6); }
+}
+.lp-step .ms-headline { display: flex; align-items: center; gap: 0.3em; }
+.lp-step .ms-headline svg { width: 0.7em; height: 0.7em; flex: none; }
+.lp-step p { margin: 0; max-width: 34ch; }
+
+.lp-wins { margin-top: clamp(3rem, 6vw, 5rem); display: grid; gap: var(--ms-space-6); }
+@media (min-width: 960px) { .lp-wins { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: start; } }
+.lp-wins__list { list-style: none; margin: 0; padding: 0; border-top: var(--ms-rule-heavy) solid var(--ms-ink); }
+.lp-wins__list li { display: grid; grid-template-columns: auto 1fr; gap: var(--ms-space-4); align-items: baseline; padding: var(--ms-space-4) 0; border-bottom: var(--ms-rule-light) solid var(--ms-ink); font-size: var(--ms-type-lede); line-height: 1.3; }
+.lp-wins__list .ms-label { background: var(--ms-ink); color: var(--ms-yellow); padding: 0.35em 0.55em; }
+.lp-wins__aside { display: grid; gap: var(--ms-space-4); align-content: start; }
+.lp-wins__aside p { margin: 0; }
+
+/* ---- After the check -------------------------------------------------- */
+.lp-plan { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; }
+@media (min-width: 760px) { .lp-plan { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--ms-space-7); } }
+@media (min-width: 1200px) { .lp-plan { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.lp-plan li { border-top: var(--ms-rule-heavy) solid var(--ms-ink); padding: var(--ms-space-4) 0 var(--ms-space-6); display: grid; gap: var(--ms-space-2); align-content: start; }
+.lp-plan .ms-title { margin-bottom: var(--ms-space-1); }
+.lp-plan p { margin: 0; color: var(--ms-fg-soft); max-width: 36ch; }
+
+/* ---- Who ------------------------------------------------------------- */
+.lp-who { display: grid; gap: var(--ms-space-6); align-items: start; }
+@media (min-width: 960px) { .lp-who { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--ms-space-8); } }
+.lp-who__title { position: relative; }
+.lp-who__stamp { display: inline-block; margin-top: var(--ms-space-6); }
+.lp-who__copy { display: grid; gap: var(--ms-space-4); }
+.lp-who__copy p { margin: 0; }
+.lp-who__trades { display: flex; flex-wrap: wrap; gap: var(--ms-space-2) var(--ms-space-4); list-style: none; margin: var(--ms-space-2) 0 0; padding: 0; font: 400 var(--ms-type-title)/1 var(--ms-font-display); text-transform: uppercase; }
+.lp-who__trades li::after { content: "/"; margin-left: var(--ms-space-4); color: var(--ms-ink-mute); }
+.lp-who__trades li:last-child::after { content: none; }
+
+/* ---- Close ----------------------------------------------------------- */
+.lp-close__title { font-size: clamp(3.75rem, 11vw, 11rem); margin-bottom: var(--ms-space-6); }
+.lp-close .lp-check__done { background: var(--ms-white); }
+.lp-close .ms-checkbar .ms-btn { --btn-border: var(--ms-ink); }
+
+/* ---- Footer ---------------------------------------------------------- */
+.lp-foot { padding-block: var(--ms-space-7) var(--ms-space-6); }
+.lp-foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--ms-space-4); }
+.lp-foot__row + .lp-foot__row { margin-top: var(--ms-space-6); padding-top: var(--ms-space-4); border-top: var(--ms-rule-light) solid var(--ms-stock-soft); }
+.lp-foot p { margin: 0; color: var(--ms-stock-soft); font-size: var(--ms-type-small); }
+.lp-foot .ms-link { color: var(--ms-white); }
+
+/* ---- Hero orchestration ----------------------------------------------
+   One sequence on first load: lines paste (0/80/160ms), then the scorecard
+   chips flip (from 300ms, 140ms apart), then the stamp lands last. The lede
+   and form are never hidden: the visitor can type immediately. */
+.js .lp-hero .ms-stamp[data-stamp] { transition-delay: 1150ms, 1150ms; }
+.js .lp-hero .ms-score[data-flip] .ms-status { transition-delay: calc(520ms + var(--i, 0) * 140ms); }

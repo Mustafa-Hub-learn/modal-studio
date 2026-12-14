@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F1ECE0;--pink:#FF4FA7;--blue:#0078BF;--yel:#FFD400;--ink:#1D1A17}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;background:var(--paper);color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;overflow:hidden;position:relative}
+nav{display:flex;justify-content:space-between;align-items:center;padding:32px 56px;font-size:16px;font-weight:600}
+nav .logo{font-size:28px;font-weight:800;letter-spacing:-.02em;position:relative}
+nav .logo span{mix-blend-mode:multiply}
+nav ul{display:flex;gap:36px;list-style:none}
+.reg{position:absolute;width:28px;height:28px;border:2px solid var(--ink);border-radius:50%}
+.reg::before,.reg::after{content:"";position:absolute;background:var(--ink)}
+.reg::before{left:50%;top:-10px;bottom:-10px;width:2px;transform:translateX(-1px)}
+.reg::after{top:50%;left:-10px;right:-10px;height:2px;transform:translateY(-1px)}
+.stack{position:absolute;left:56px;top:150px;font-size:178px;line-height:.86;font-weight:800;font-stretch:78%;letter-spacing:-.03em}
+.stack div{position:absolute;left:0;top:0;mix-blend-mode:multiply;white-space:nowrap}
+.p1{color:var(--pink);transform:translate(-6px,4px)}
+.p2{color:var(--blue);transform:translate(4px,-3px)}
+.p3{color:var(--yel);transform:translate(3px,10px)}
+.p4{color:var(--ink);opacity:0}
+.ghost{visibility:hidden}
+.notes{position:absolute;left:880px;top:160px;display:grid;gap:14px;font-size:22px;font-weight:600}
+.note{display:flex;gap:14px;align-items:center}
+.sw{width:44px;height:44px;mix-blend-mode:multiply}
+.form{position:absolute;left:56px;bottom:72px;right:56px;display:grid;grid-template-columns:1fr 1fr auto;gap:0;border:3px solid var(--ink);background:var(--paper)}
+.form div{padding:24px 28px;font-size:24px;border-right:3px solid var(--ink)}
+.form button{background:var(--blue);color:var(--paper);border:0;font:800 28px 'Bricolage Grotesque';padding:0 48px;mix-blend-mode:multiply}
+.lede{position:absolute;left:56px;top:640px;width:760px;font-size:26px;line-height:1.3}
+.blob{position:absolute;right:-80px;bottom:150px;width:560px;height:560px}
+.blob i{position:absolute;inset:0;border-radius:50%;mix-blend-mode:multiply}
+</style></head><body>
+<nav><div class="logo"><span style="color:var(--pink);position:absolute;transform:translate(-2px,2px)">Modal Studio</span><span style="color:var(--blue)">Modal Studio</span></div><ul><li>What we do</li><li>Free health check</li><li>How we work</li><li>Talk to us</li></ul></nav>
+<span class="reg" style="left:20px;top:20px"></span><span class="reg" style="right:20px;top:20px"></span>
+<div class="blob"><i style="background:var(--yel);transform:translate(-120px,40px) scale(.7)"></i><i style="background:var(--pink);transform:translate(40px,-40px) scale(.62)"></i><i style="background:var(--blue);transform:translate(10px,120px) scale(.5)"></i></div>
+<div class="stack"><div class="p1">Every channel.<br>One picture.</div><div class="p2">Every channel.<br>One picture.</div><div class="ghost">Every channel.<br>One picture.</div></div>
+<div class="notes"><div class="note"><span class="sw" style="background:var(--pink)"></span>Plate 1 · Website</div><div class="note"><span class="sw" style="background:var(--blue)"></span>Plate 2 · Google &amp; search</div><div class="note"><span class="sw" style="background:var(--yel)"></span>Plate 3 · Social</div><div class="note"><span class="sw" style="background:var(--ink)"></span>Plate 4 · AI answers</div></div>
+<p class="lede">Your website, Google profile, socials and AI answers, printed as one clear picture of your business. Start with a free check of every channel.</p>
+<div class="form"><div>Business name</div><div>Suburb</div><button>Check my business</button></div>
+</body></html>

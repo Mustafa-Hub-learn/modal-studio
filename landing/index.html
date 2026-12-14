@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en-AU" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modal Studio · Be found. Be chosen. Be kept.</title>
+<meta name="description" content="Modal Studio runs your website, Google profile, search, social and AI answers as one system for Australian small business. Start with a free health check of every channel.">
+<meta name="claude:search" content="Landing page for Modal Studio, a Melbourne marketing and digital studio for small business. Big black poster headlines on white with yellow highlights, a free health-check form for business name and suburb, an example scorecard of channels like website, Google profile, search, social and AI answers, services list and a yellow closing call to action.">
+<meta name="theme-color" content="#FFD21F">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="../design-system/components.css">
+<link rel="stylesheet" href="landing.css">
+<script>document.documentElement.classList.replace('no-js', 'js')</script>
+<style>.lp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }</style>
+</head>
+<body>
+<a class="ms-skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="square"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3z" fill="currentColor"/><path d="M12 10v5M12 17.2v.6" stroke="#F28C00" stroke-width="2.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-alert-ink" viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/><path d="M12 10v4.5M12 17v.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+</svg>
+
+<header class="lp-header">
+  <nav class="ms-nav ms-wrap" aria-label="Main">
+    <a class="ms-logo" href="#main" aria-label="Modal Studio home"><span class="ms-logo__mark" aria-hidden="true">M</span>Modal Studio</a>
+    <ul class="ms-nav__links">
+      <li><a href="#path">What we do</a></li>
+      <li><a href="#channels">Services</a></li>
+      <li><a href="#how">The free check</a></li>
+      <li><a href="#us">Who we are</a></li>
+    </ul>
+    <a class="ms-btn ms-btn--sm" href="#check" data-focus-check>Free health check</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- Hero: the thesis, the form, and the proof mechanism side by side -->
+  <section class="ms-wrap lp-hero" aria-labelledby="hero-title">
+    <h1 class="ms-mega ms-reveal-lines lp-hero__title" id="hero-title" data-reveal>
+      <span><span style="--i:0">Be found.</span></span>
+      <span><span style="--i:1">Be chosen.</span></span>
+      <span><span class="ms-hit" style="--i:2">Be kept.</span></span>
+    </h1>
+
+    <p class="ms-lede lp-hero__lede">Modal Studio runs your <strong>website, Google profile, search, social and AI answers</strong> as one system, then makes sure every enquiry gets answered. Start with a free check of every channel.</p>
+
+    <div class="lp-hero__bar" id="check">
+      <form class="lp-check" data-check novalidate aria-label="Free health check">
+        <div class="ms-checkbar lp-check__step1" data-step="1">
+          <label class="lp-sr" for="hc-business">Business name</label>
+          <input class="ms-input" id="hc-business" name="business" type="text" autocomplete="organization" placeholder="Your business name" data-live="business" aria-describedby="hc-error">
+          <label class="lp-sr" for="hc-suburb">Suburb or postcode</label>
+          <input class="ms-input" id="hc-suburb" name="suburb" type="text" autocomplete="address-level2" placeholder="Suburb or postcode" data-live="suburb" aria-describedby="hc-error">
+          <button class="ms-btn" type="submit"><span class="ms-btn__text">Check my business</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="ms-checkbar lp-check__step2" data-step="2" hidden>
+          <label class="lp-sr" for="hc-contact">Email or mobile</label>
+          <input class="ms-input" id="hc-contact" name="contact" type="text" inputmode="email" autocomplete="email" placeholder="Email or mobile, for your results" aria-describedby="hc-error">
+          <button class="ms-btn" type="submit"><span class="ms-btn__text">Send me the check</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="ms-field__error" id="hc-error" data-error hidden><svg aria-hidden="true"><use href="#i-alert-ink"/></svg><span></span></p>
+        <div class="lp-check__done" data-done hidden tabindex="-1">
+          <p class="ms-title">Got it. Your check is on the list.</p>
+          <p data-done-text></p>
+          <button class="lp-check__back ms-link" type="button" data-reset>Check another business</button>
+        </div>
+      </form>
+      <p class="lp-bar-note ms-small">
+        <span><svg aria-hidden="true"><use href="#i-check"/></svg>Free, no obligation</span>
+        <span><svg aria-hidden="true"><use href="#i-check"/></svg>One page, plain English</span>
+        <span><svg aria-hidden="true"><use href="#i-check"/></svg>Every channel checked</span>
+      </p>
+    </div>
+
+    <aside class="lp-hero__card" aria-label="Example health-check scorecard">
+      <span class="lp-hero__stamp"><span class="ms-stamp" data-stamp>Every channel</span></span>
+      <div class="ms-score" data-flip>
+        <div class="ms-score__head"><span class="ms-title lp-score-name" data-score-name>Your business</span><span class="ms-label">Example</span></div>
+        <div class="ms-score__row"><div><span class="ms-score__channel">Website</span><span class="ms-score__note">Clear, but slow to load on a phone.</span></div><span class="ms-status ms-status--warn" style="--i:0"><svg aria-hidden="true"><use href="#i-alert"/></svg>Fix soon</span></div>
+        <div class="ms-score__row"><div><span class="ms-score__channel">Google profile</span><span class="ms-score__note">Good reviews, no photos this year.</span></div><span class="ms-status ms-status--warn" style="--i:1"><svg aria-hidden="true"><use href="#i-alert"/></svg>Fix soon</span></div>
+        <div class="ms-score__row"><div><span class="ms-score__channel">Local search</span><span class="ms-score__note">Top three for your main service.</span></div><span class="ms-status ms-status--good" style="--i:2"><svg aria-hidden="true"><use href="#i-check"/></svg>Good</span></div>
+        <div class="ms-score__row"><div><span class="ms-score__channel">Social</span><span class="ms-score__note">Last post eleven weeks ago.</span></div><span class="ms-status ms-status--bad" style="--i:3"><svg aria-hidden="true"><use href="#i-cross"/></svg>Urgent</span></div>
+        <div class="ms-score__row"><div><span class="ms-score__channel">AI answers</span><span class="ms-score__note">Not named when asked who to call.</span></div><span class="ms-status ms-status--bad" style="--i:4"><svg aria-hidden="true"><use href="#i-cross"/></svg>Not listed</span></div>
+        <div class="ms-score__foot">Example layout, not your results. Your real check adds three quick wins.</div>
+      </div>
+    </aside>
+  </section>
+
+  <div class="ms-ticker" aria-hidden="true">
+    <div class="ms-ticker__track">
+      <span class="ms-ticker__item">Website</span><span class="ms-ticker__item">Google profile</span><span class="ms-ticker__item">Local search</span><span class="ms-ticker__item">Reviews</span><span class="ms-ticker__item">Social</span><span class="ms-ticker__item">AI answers</span><span class="ms-ticker__item">Leads &amp; follow-up</span>
+      <span class="ms-ticker__item">Website</span><span class="ms-ticker__item">Google profile</span><span class="ms-ticker__item">Local search</span><span class="ms-ticker__item">Reviews</span><span class="ms-ticker__item">Social</span><span class="ms-ticker__item">AI answers</span><span class="ms-ticker__item">Leads &amp; follow-up</span>
+    </div>
+  </div>
+
+  <!-- The path: the yellow slab travels with the scroll -->
+  <section class="ms-section ms-wrap" id="path" aria-labelledby="path-title">
+    <div class="lp-head">
+      <h2 class="ms-display" id="path-title">Three jobs. One studio.</h2>
+      <p class="ms-body">Customers search, check your reviews, look at your site, maybe ask an AI, then call. Lose them at any step and the rest doesn't matter. We look after the whole path.</p>
+    </div>
+    <ol class="lp-path">
+      <li class="lp-path__row" data-path>
+        <h3 class="ms-display lp-path__word"><span>Be found.</span></h3>
+        <div class="lp-path__body">
+          <p>Show up when someone nearby searches for what you do.</p>
+          <ul class="lp-path__chans" aria-label="Channels"><li>Website</li><li>Google profile</li><li>Local search</li><li>AI answers</li></ul>
+        </div>
+      </li>
+      <li class="lp-path__row" data-path>
+        <h3 class="ms-display lp-path__word"><span>Be chosen.</span></h3>
+        <div class="lp-path__body">
+          <p>Look like the obvious pick once they've found you.</p>
+          <ul class="lp-path__chans" aria-label="Channels"><li>Reviews</li><li>Photos</li><li>Social</li><li>Website copy</li></ul>
+        </div>
+      </li>
+      <li class="lp-path__row" data-path>
+        <h3 class="ms-display lp-path__word"><span>Be kept.</span></h3>
+        <div class="lp-path__body">
+          <p>Answer every enquiry fast, then bring customers back.</p>
+          <ul class="lp-path__chans" aria-label="Channels"><li>Leads &amp; follow-up</li><li>Customer service</li><li>Repeat business</li></ul>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Services as poster rows on ink -->
+  <section class="ms-section ms-section--ink" id="channels" aria-labelledby="channels-title">
+    <div class="ms-wrap">
+      <div class="lp-head">
+        <h2 class="ms-display" id="channels-title">One studio. <span class="ms-hit">Every channel.</span></h2>
+        <p class="ms-body">Most agencies sell you one channel. We run them together, so your Google profile, website and socials say the same thing, and every lead lands somewhere someone will answer it.</p>
+      </div>
+      <ul class="ms-channels">
+        <li class="ms-channel"><a href="#check" data-focus-check><span class="ms-channel__name">Websites</span><span class="ms-channel__desc">Fast, clear sites that turn visits into calls. New builds, redesigns and fixes.</span><svg class="ms-channel__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li class="ms-channel"><a href="#check" data-focus-check><span class="ms-channel__name">Google profile</span><span class="ms-channel__desc">Photos, hours, posts and review replies, kept current every month.</span><svg class="ms-channel__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li class="ms-channel"><a href="#check" data-focus-check><span class="ms-channel__name">Search &amp; AI answers</span><span class="ms-channel__desc">Get named on Google and in AI answers for what you do, where you do it.</span><svg class="ms-channel__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li class="ms-channel"><a href="#check" data-focus-check><span class="ms-channel__name">Social</span><span class="ms-channel__desc">Regular posts that sound like you, planned and managed for you.</span><svg class="ms-channel__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li class="ms-channel"><a href="#check" data-focus-check><span class="ms-channel__name">Leads &amp; follow-up</span><span class="ms-channel__desc">Every enquiry answered, tracked and followed up, so none go cold.</span><svg class="ms-channel__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li class="ms-channel"><a href="#check" data-focus-check><span class="ms-channel__name">Systems &amp; admin</span><span class="ms-channel__desc">Bookings, quotes and customer admin that run without you chasing them.</span><svg class="ms-channel__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- The free check: how it works and what comes back -->
+  <section class="ms-section ms-section--alt" id="how" aria-labelledby="how-title">
+    <div class="ms-wrap">
+      <div class="lp-head">
+        <h2 class="ms-display" id="how-title">See what's broken. <span class="ms-hit">Free.</span></h2>
+        <p class="ms-body">The health check is a one-page scorecard of every place your customers find you. No sales pitch inside it: just what's working, what isn't, and what to fix first.</p>
+      </div>
+      <ol class="lp-steps">
+        <li class="lp-step">
+          <h3 class="ms-headline">You send <svg aria-hidden="true"><use href="#i-arrow"/></svg></h3>
+          <p>Your business name, suburb and where to send the results. It takes about thirty seconds.</p>
+        </li>
+        <li class="lp-step">
+          <h3 class="ms-headline">We check <svg aria-hidden="true"><use href="#i-arrow"/></svg></h3>
+          <p>Your website, Google profile, search, socials, AI answers, and whether your details match everywhere.</p>
+        </li>
+        <li class="lp-step">
+          <h3 class="ms-headline">You get</h3>
+          <p>One page: a score for each channel and three quick wins you can do yourself this week.</p>
+        </li>
+      </ol>
+
+      <div class="lp-wins">
+        <div class="lp-wins__aside">
+          <h3 class="ms-headline">Quick wins look like this</h3>
+          <p class="ms-small">Examples only. Yours are written for your business.</p>
+          <a class="ms-btn ms-btn--ink" href="#check" data-focus-check><span class="ms-btn__text">Get my free check</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <ol class="lp-wins__list">
+          <li><span class="ms-label">Win 1</span><span>Put your phone number at the top of every page of your site.</span></li>
+          <li><span class="ms-label">Win 2</span><span>Add ten recent photos to your Google profile and reply to your last five reviews.</span></li>
+          <li><span class="ms-label">Win 3</span><span>Make your name, address and phone match on Google, Facebook and your website.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- After the check -->
+  <section class="ms-section ms-wrap" aria-labelledby="after-title">
+    <div class="lp-head">
+      <h2 class="ms-display" id="after-title">Want us to <span class="ms-hit">fix it?</span></h2>
+      <p class="ms-body">No pressure after the check. Plenty of owners fix the quick wins themselves. If you'd like us to take it on, here's how it goes.</p>
+    </div>
+    <ol class="lp-plan">
+      <li><h3 class="ms-title">A chat</h3><p>A short call about your business, your customers and what matters most to you.</p></li>
+      <li><h3 class="ms-title">A plan</h3><p>The channels that need work, what we'll do, and the price, agreed before anything starts.</p></li>
+      <li><h3 class="ms-title">Setup</h3><p>We get access, gather your photos and details, and record where you're starting from.</p></li>
+      <li><h3 class="ms-title">Monthly report</h3><p>One page each month showing what changed against where you started.</p></li>
+    </ol>
+  </section>
+
+  <!-- Who -->
+  <section class="ms-section ms-section--alt" id="us" aria-labelledby="us-title">
+    <div class="ms-wrap lp-who">
+      <div class="lp-who__title">
+        <h2 class="ms-display" id="us-title">Built for <span class="ms-hit">owners.</span></h2>
+        <span class="lp-who__stamp"><span class="ms-stamp" data-stamp>Melbourne made</span></span>
+      </div>
+      <div class="lp-who__copy">
+        <p class="ms-lede">Modal Studio is Mustafa and Chris, in Melbourne. We write for the person running the business, not for a marketing department.</p>
+        <p class="ms-body">Most of the owners we work with run the place themselves and read this between jobs. Bigger teams work with us too, when they want every channel run as one.</p>
+        <ul class="lp-who__trades" aria-label="Who we work with"><li>Trades</li><li>Cafés</li><li>Clinics</li><li>Shops</li><li>Local services</li></ul>
+        <p class="ms-small">Need AI built into how your business runs? That's Irithal, our sister studio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Close -->
+  <section class="ms-section ms-section--yellow lp-close" aria-labelledby="close-title">
+    <div class="ms-wrap">
+      <h2 class="ms-mega ms-reveal-lines lp-close__title" id="close-title" data-reveal>
+        <span><span style="--i:0">How's your</span></span>
+        <span><span style="--i:1">business</span></span>
+        <span><span class="ms-hit" style="--i:2">looking?</span></span>
+      </h2>
+      <form class="lp-check" data-check novalidate aria-label="Free health check">
+        <div class="ms-checkbar lp-check__step1" data-step="1">
+          <label class="lp-sr" for="hc2-business">Business name</label>
+          <input class="ms-input" id="hc2-business" name="business" type="text" autocomplete="organization" placeholder="Your business name" aria-describedby="hc2-error">
+          <label class="lp-sr" for="hc2-suburb">Suburb or postcode</label>
+          <input class="ms-input" id="hc2-suburb" name="suburb" type="text" autocomplete="address-level2" placeholder="Suburb or postcode" aria-describedby="hc2-error">
+          <button class="ms-btn" type="submit"><span class="ms-btn__text">Check my business</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="ms-checkbar lp-check__step2" data-step="2" hidden>
+          <label class="lp-sr" for="hc2-contact">Email or mobile</label>
+          <input class="ms-input" id="hc2-contact" name="contact" type="text" inputmode="email" autocomplete="email" placeholder="Email or mobile, for your results" aria-describedby="hc2-error">
+          <button class="ms-btn" type="submit"><span class="ms-btn__text">Send me the check</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="ms-field__error" id="hc2-error" data-error hidden><svg aria-hidden="true"><use href="#i-alert-ink"/></svg><span></span></p>
+        <div class="lp-check__done" data-done hidden tabindex="-1">
+          <p class="ms-title">Got it. Your check is on the list.</p>
+          <p data-done-text></p>
+          <button class="lp-check__back ms-link" type="button" data-reset>Check another business</button>
+        </div>
+      </form>
+      <p class="lp-bar-note ms-small" style="color:var(--ms-ink)">Free. One page. Every channel. Plain English.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="ms-section--ink lp-foot">
+  <div class="ms-wrap">
+    <div class="lp-foot__row">
+      <a class="ms-logo" href="#main"><span class="ms-logo__mark" aria-hidden="true">M</span>Modal Studio</a>
+      <a class="ms-btn ms-btn--sm" href="#check" data-focus-check>Free health check</a>
+    </div>
+    <div class="lp-foot__row">
+      <p>Marketing, websites and follow-up for small business. Melbourne, Australia.</p>
+      <p>© 2026 Modal Studio</p>
+    </div>
+  </div>
+</footer>
+
+<script src="landing.js" defer></script>
+</body>
+</html>

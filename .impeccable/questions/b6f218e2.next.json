@@ -1,0 +1,219 @@
+{
+ "title": "Choose Modal Studio's visual world",
+ "question": "Three identity options for Modal Studio. Each is a full visual system: colour, type, components and motion. Keep the first, take an alternate, or re-roll.",
+ "options": [
+  {
+   "id": "assigned",
+   "label": "Registration",
+   "kicker": "THE ROLL",
+   "lineage": "Risograph print shop: colour separations pulled through one drum",
+   "thesis": "Each channel is an ink plate; only when every plate is in register does the business read as one clear picture.",
+   "palette": [
+    "#F1ECE0",
+    "#FF4FA7",
+    "#0078BF",
+    "#FFD400",
+    "#1D1A17"
+   ],
+   "materials": [
+    "uncoated stock",
+    "fluoro + blue + yellow spot inks",
+    "multiply overprint",
+    "registration marks"
+   ],
+   "viewport": "A headline printed as four slightly misregistered plates (Website, Google, Social, AI answers) that pull into register on load, with the free health-check form (business + suburb) inline.",
+   "risk": "Riso is beloved by designers; it reads crafty, and has to be pushed to look like a working studio, not a zine.",
+   "raised": [
+    {
+     "from": "ikeda-datamatics",
+     "raise": "Ink-only palette: no greys and no tints, only the four inks, paper, and their overprints."
+    },
+    {
+     "from": "pop-culture-shelf-gothic-lolita-mook",
+     "raise": "Every plate carries a hand-set annotation naming its channel, so the metaphor always explains itself."
+    },
+    {
+     "from": "design-canon-raygun-layout-desk",
+     "raise": "Each section enters through one loud overprinted fragment, then settles into a strict grid."
+    }
+   ],
+   "html": ".impeccable/mocks/decision/assigned.html"
+  },
+  {
+   "id": "model-pick",
+   "label": "Channel Strip",
+   "kicker": "IMPECCABLE\u00e2\u20ac\u2122S PICK",
+   "lineage": "Analogue mixing console: one strip per input, one master bus",
+   "thesis": "Modal Studio mixes every channel into one balanced signal, and the health check is the meter bridge.",
+   "palette": [
+    "#E4DED1",
+    "#2A2B2D",
+    "#E8452C",
+    "#F2B620",
+    "#2F6FDB",
+    "#3E9C5A"
+   ],
+   "materials": [
+    "putty-grey panel",
+    "colour-coded fader caps",
+    "VU meters",
+    "engraved legends"
+   ],
+   "viewport": "Six channel strips (Website, Google, Search, Social, AI answers, Follow-up) with faders and live meters feeding a master bus marked with your business; the health-check form sits on the master section.",
+   "risk": "The strongest fit for 'studio + channels', so it is also the most predictable; skeuomorphic hardware can read as a music studio.",
+   "html": ".impeccable/mocks/decision/model-pick.html"
+  },
+  {
+   "id": "challenger-split-flap",
+   "label": "Departures",
+   "verdict": "competitive",
+   "lineage": "Rail concourse split-flap board",
+   "thesis": "Every channel is a row on the board, and the health check flips each one to on time, delayed, or not listed.",
+   "palette": [
+    "#141414",
+    "#F4F1EA",
+    "#F5A524",
+    "#D2453B",
+    "#8A8F96"
+   ],
+   "materials": [
+    "matte black flaps",
+    "brushed steel frame",
+    "amber row lamps"
+   ],
+   "viewport": "A full board titled with the visitor's suburb: rows per channel cascade letter by letter into their status; the primary action is typing your business name onto the board.",
+   "case": "Wins on owner recognition (everyone reads a departures board), holds on clarity, but shows status per channel rather than one connected system.",
+   "risk": "A dark board with an amber accent sits near the black-with-one-accent default; transport could overpower marketing.",
+   "hero": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse-hero.webp",
+   "html": ".impeccable/mocks/decision/challenger-split-flap.html"
+  },
+  {
+   "id": "challenger-ikeda",
+   "label": "Datamatics",
+   "verdict": "declined",
+   "lineage": "Barcode and sine-lattice data art",
+   "thesis": "Channels as data columns in pure black and white.",
+   "palette": [
+    "#000000",
+    "#FFFFFF"
+   ],
+   "materials": [
+    "hairline bars",
+    "monospace numerics"
+   ],
+   "viewport": "A barcode field resolving into channel columns.",
+   "risk": "Cold and technical for small-business owners.",
+   "case": "Fuses poorly: owners don't see themselves in data art, and it reads like the AI side (Irithal).",
+   "kept": "Total palette discipline: Registration now uses inks only, no greys."
+  },
+  {
+   "id": "challenger-raygun",
+   "label": "Layout Desk",
+   "verdict": "declined",
+   "lineage": "90s surf-music magazine layouts",
+   "thesis": "Columns collide and the reader assembles the page.",
+   "palette": [
+    "#EDE6D6",
+    "#111111",
+    "#FF3B1F"
+   ],
+   "materials": [
+    "overprinted type",
+    "bleached photos"
+   ],
+   "viewport": "Overlapping headlines printed through a photo.",
+   "risk": "Illegible on purpose, which works against plain-over-clever.",
+   "case": "Fuses poorly: earned reading order fights an owner reading on a phone between jobs.",
+   "kept": "Each section enters through one loud fragment."
+  },
+  {
+   "id": "challenger-mook",
+   "label": "Annotated Mook",
+   "verdict": "declined",
+   "lineage": "Japanese fashion mook spreads",
+   "thesis": "Every item named by a hand-drawn ribbon.",
+   "palette": [
+    "#F3EBDD",
+    "#111111",
+    "#A3122A"
+   ],
+   "materials": [
+    "lace ground",
+    "ribbon captions"
+   ],
+   "viewport": "Shingled photos with ribbon labels.",
+   "risk": "Fashion-coded, wrong register.",
+   "case": "Fuses poorly: wrong audience world entirely.",
+   "kept": "Every element names itself with an annotation."
+  },
+  {
+   "id": "challenger-accretion",
+   "label": "Event Horizon",
+   "verdict": "declined",
+   "lineage": "Black-hole accretion disk",
+   "thesis": "Channels orbit and fall into the business.",
+   "palette": [
+    "#05060A",
+    "#CFE3FF",
+    "#E0612F",
+    "#E8B64A"
+   ],
+   "materials": [
+    "shader light",
+    "orbit rings"
+   ],
+   "viewport": "A glowing disk with channels on its rings.",
+   "risk": "Cosmic spectacle reads as AI/tech hype.",
+   "case": "Fuses poorly: neither owners nor the plain voice live here.",
+   "kept": "Holding one area unmarked as the focal point."
+  },
+  {
+   "id": "challenger-crease",
+   "label": "Curved Crease",
+   "verdict": "declined",
+   "lineage": "Curved-crease paper engineering",
+   "thesis": "One line gives a flat sheet structure.",
+   "palette": [
+    "#F2EBDC",
+    "#2B2B2B",
+    "#8C8C8C"
+   ],
+   "materials": [
+    "cotton paper",
+    "compass arc"
+   ],
+   "viewport": "A disc rising along one arc.",
+   "risk": "Too abstract to carry channels.",
+   "case": "Fuses poorly: elegant but says nothing about channels.",
+   "kept": "Figures numbered like plates."
+  }
+ ],
+ "reroll": {
+  "registers": [
+   "safer",
+   "bolder"
+  ]
+ },
+ "buildPath": {
+  "value": "code"
+ },
+ "canon": true,
+ "canonCard": {
+  "label": "The category standard",
+  "thesis": "A clean modern agency site, executed impeccably.",
+  "palette": [
+   "#FFFFFF",
+   "#111827",
+   "#2563EB",
+   "#F3F4F6"
+  ],
+  "materials": [
+   "clean grid",
+   "service cards",
+   "photography"
+  ],
+  "viewport": "Big headline and subcopy, a CTA button, a services grid below.",
+  "risk": "Looks like every other agency by design."
+ },
+ "steer": true
+}

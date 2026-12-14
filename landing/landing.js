@@ -1,0 +1,110 @@
+/* Modal Studio landing page behaviour. No dependencies. */
+(function () {
+  'use strict';
+
+  /* ---- Reveals: hero sequence, stamps, scorecard flip, close paste ---- */
+  var revealEls = document.querySelectorAll('[data-reveal], [data-stamp], [data-flip]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.3 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---- The path: one hit at a time, on the row in the viewport's middle ---- */
+  var rows = Array.prototype.slice.call(document.querySelectorAll('[data-path]'));
+  function setActive(row) { rows.forEach(function (r) { r.classList.toggle('is-active', r === row); }); }
+  if (rows.length && 'IntersectionObserver' in window) {
+    var pathIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) setActive(e.target); });
+    }, { rootMargin: '-42% 0px -42% 0px' });
+    rows.forEach(function (r) { pathIo.observe(r); });
+  } else if (rows.length) {
+    setActive(rows[0]);
+  }
+
+  /* ---- Live scorecard name: instant text update, no motion per keystroke ---- */
+  var nameEl = document.querySelector('[data-score-name]');
+  function updateName(form) {
+    if (!nameEl) return;
+    var b = form.elements.business.value.trim();
+    var s = form.elements.suburb.value.trim();
+    nameEl.textContent = (b || 'Your business') + (s ? ' · ' + s : '');
+  }
+
+  /* ---- Two-step health-check form ---- */
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function isPhone(v) { var d = v.replace(/[\s()+-]/g, ''); return /^\d{8,12}$/.test(d); }
+
+  document.querySelectorAll('[data-check]').forEach(function (form) {
+    var step1 = form.querySelector('[data-step="1"]');
+    var step2 = form.querySelector('[data-step="2"]');
+    var err = form.querySelector('[data-error]');
+    var done = form.querySelector('[data-done]');
+    var f = form.elements;
+
+    function showError(msg, fields) {
+      err.querySelector('span').textContent = msg;
+      err.hidden = false;
+      fields.forEach(function (el) { el.setAttribute('aria-invalid', 'true'); });
+      fields[0].focus();
+    }
+    function clearError() {
+      err.hidden = true;
+      form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    }
+
+    [f.business, f.suburb].forEach(function (input) {
+      input.addEventListener('input', function () {
+        updateName(form);
+        if (input.getAttribute('aria-invalid') && input.value.trim()) input.removeAttribute('aria-invalid');
+      });
+    });
+    f.contact.addEventListener('input', function () { f.contact.removeAttribute('aria-invalid'); });
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      clearError();
+      if (!step1.hidden) {
+        var missing = [f.business, f.suburb].filter(function (el) { return !el.value.trim(); });
+        if (missing.length) {
+          showError(missing.length === 2
+            ? 'Add your business name and suburb so we know who to check.'
+            : (missing[0] === f.business ? 'Add your business name so we know who to check.' : 'Add your suburb or postcode so we check the right area.'), missing);
+          return;
+        }
+        step1.hidden = true; step2.hidden = false; f.contact.focus();
+        return;
+      }
+      var c = f.contact.value.trim();
+      if (!EMAIL.test(c) && !isPhone(c)) {
+        showError(c ? 'That doesn’t look like an email or mobile number. Check it and try again.' : 'Add an email or mobile so we can send your results.', [f.contact]);
+        return;
+      }
+      /* Not connected yet: send { business, suburb, contact } to the form endpoint here. */
+      step2.hidden = true;
+      form.querySelector('[data-done-text]').textContent =
+        'We’ll check ' + f.business.value.trim() + ' in ' + f.suburb.value.trim() +
+        ' across every channel and send your one-page results to ' + c + '.';
+      done.hidden = false; done.focus();
+    });
+
+    form.querySelector('[data-reset]').addEventListener('click', function () {
+      form.reset(); clearError(); updateName(form);
+      done.hidden = true; step2.hidden = true; step1.hidden = false; f.business.focus();
+    });
+  });
+
+  /* ---- Links to the check land in the first field ---- */
+  document.querySelectorAll('[data-focus-check]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var first = document.getElementById('hc-business');
+      if (!first || first.closest('[hidden]')) return;
+      setTimeout(function () { first.focus({ preventScroll: true }); }, 450);
+    });
+  });
+})();

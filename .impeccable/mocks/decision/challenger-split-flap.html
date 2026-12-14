@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Departures</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;background:#8A8F96;font-family:'Barlow Condensed',sans-serif;overflow:hidden;padding:36px}
+.board{background:#141414;height:100%;padding:36px 44px;color:#F4F1EA;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;justify-content:space-between;font-size:24px;font-weight:700;letter-spacing:.06em}
+h1{font-size:96px;font-weight:800;line-height:.95;text-transform:uppercase}
+.row{display:grid;grid-template-columns:320px 1fr 260px;gap:16px;align-items:center;border-top:2px solid #2a2a2a;padding-top:14px}
+.cells{display:flex;gap:4px}
+.cells span{width:40px;height:56px;background:#222;display:grid;place-items:center;font-size:40px;font-weight:700;border-top:1px solid #333}
+.st{font-size:34px;font-weight:700;letter-spacing:.04em}
+.ok{color:#F4F1EA}.amber{color:#F5A524}.red{color:#D2453B}
+.input{margin-top:auto;display:flex;gap:0;border:2px solid #F5A524}
+.input div{flex:1;padding:22px;font-size:28px;color:#999}
+.input b{background:#F5A524;color:#141414;padding:22px 40px;font-size:30px}
+</style></head><body><div class="board">
+<div class="top"><span>MODAL STUDIO</span><span>CHANNELS · FITZROY · 09:42</span></div>
+<h1>Where is your business<br>showing up today?</h1>
+<div class="row"><div class="cells"><span>W</span><span>E</span><span>B</span></div><div class="st">WEBSITE</div><div class="st ok">ON TIME</div></div>
+<div class="row"><div class="cells"><span>G</span><span>B</span><span>P</span></div><div class="st">GOOGLE PROFILE</div><div class="st amber">DELAYED</div></div>
+<div class="row"><div class="cells"><span>S</span><span>E</span><span>O</span></div><div class="st">LOCAL SEARCH</div><div class="st amber">BOARDING</div></div>
+<div class="row"><div class="cells"><span>A</span><span>I</span><span> </span></div><div class="st">AI ANSWERS</div><div class="st red">NOT LISTED</div></div>
+<div class="input"><div>Type your business name</div><b>CHECK THE BOARD</b></div>
+</div></body></html>

@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Modal Studio: "Full yellow" version. Load after tokens.css + components.css
+   and set <html data-palette="full">. Default (no attribute) = Yellow on white.
+   Yellow is the ground; white is the splash; ink does the text.
+   ========================================================================== */
+
+[data-palette="full"] {
+  --ms-bg:      var(--ms-yellow);
+  --ms-bg-alt:  #F4C300;          /* Deep Yellow: alternate sections */
+  --ms-fg-soft: var(--ms-ink-soft); /* 7.2:1 on yellow, 6.4:1 on deep yellow */
+  --ms-selection-bg: var(--ms-white);
+}
+
+/* The white hit: white letters with an ink outline painted behind the fill.
+   Plain white on yellow is 1.5:1; the outline carries legibility. */
+[data-palette="full"] .ms-hit,
+.js[data-palette="full"] .ms-reveal-lines > * > .ms-hit {
+  color: var(--ms-white); background: none; padding: 0; margin: 0;
+  -webkit-text-stroke: 0.07em var(--ms-ink); paint-order: stroke fill;
+}
+[data-palette="full"] .ms-section--ink .ms-hit,
+[data-palette="full"] .ms-section--yellow .ms-hit { -webkit-text-stroke: 0; color: var(--ms-white); }
+
+/* The closing section becomes ink so it still reads as an ending */
+[data-palette="full"] .ms-section--yellow { background: var(--ms-ink); color: var(--ms-yellow); --ms-focus: var(--ms-yellow); }
+[data-palette="full"] .ms-section--yellow .ms-btn { --btn-bg: var(--ms-yellow); --btn-fg: var(--ms-ink); --btn-border: var(--ms-yellow); --btn-wipe: var(--ms-white); --btn-fg-hover: var(--ms-ink); }
+[data-palette="full"] .ms-section--yellow .ms-logo__mark { background: var(--ms-yellow); color: var(--ms-ink); outline-color: var(--ms-yellow); }
+
+/* Buttons: a yellow button would vanish on yellow, so primary goes ink */
+[data-palette="full"] .ms-btn { --btn-bg: var(--ms-ink); --btn-fg: var(--ms-yellow); --btn-wipe: var(--ms-white); --btn-fg-hover: var(--ms-ink); }
+[data-palette="full"] .ms-btn--ink { --btn-bg: var(--ms-white); --btn-fg: var(--ms-ink); --btn-wipe: var(--ms-ink); --btn-fg-hover: var(--ms-white); }
+[data-palette="full"] .ms-btn--line { --btn-bg: transparent; --btn-fg: var(--ms-ink); --btn-wipe: var(--ms-ink); --btn-fg-hover: var(--ms-yellow); }
+[data-palette="full"] .ms-btn[disabled] { --btn-bg: #F4C300; --btn-fg: var(--ms-ink-soft); --btn-border: var(--ms-ink-soft); --btn-wipe: #F4C300; --btn-fg-hover: var(--ms-ink-soft); }
+[data-palette="full"] .ms-section--ink .ms-btn { --btn-bg: var(--ms-yellow); --btn-fg: var(--ms-ink); --btn-border: var(--ms-yellow); --btn-wipe: var(--ms-white); }
+[data-palette="full"] .ms-section--ink .ms-btn--line { --btn-bg: transparent; --btn-fg: var(--ms-white); --btn-border: var(--ms-white); }
+
+/* White splashes */
+[data-palette="full"] .ms-stamp { background: var(--ms-white); color: var(--ms-ink); }
+[data-palette="full"] .ms-stamp--ink { background: var(--ms-ink); color: var(--ms-white); }
+[data-palette="full"] .ms-logo__mark { background: var(--ms-white); }
+[data-palette="full"] .ms-ticker { background: var(--ms-white); }
+[data-palette="full"] .ms-nav__links a::after { background: var(--ms-white); }
+[data-palette="full"] .ms-link { text-decoration-color: var(--ms-white); }
+[data-palette="full"] .ms-link:hover { text-decoration-color: var(--ms-ink); }
+[data-palette="full"] .ms-input:focus { box-shadow: inset 0 -8px 0 var(--ms-yellow), inset 0 -10px 0 var(--ms-ink); }
+[data-palette="full"] ::selection { background: var(--ms-white); color: var(--ms-ink); }

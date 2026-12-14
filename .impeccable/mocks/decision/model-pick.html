@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Channel Strip</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--panel:#E4DED1;--ink:#2A2B2D;--red:#E8452C;--yel:#F2B620;--blue:#2F6FDB;--grn:#3E9C5A}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;background:var(--panel);color:var(--ink);font-family:Archivo,sans-serif;overflow:hidden}
+nav{display:flex;justify-content:space-between;padding:28px 48px;font-size:16px;font-weight:600;border-bottom:2px solid var(--ink)}
+nav b{font-size:26px;font-weight:900;font-stretch:115%;letter-spacing:.02em}
+nav ul{display:flex;gap:32px;list-style:none}
+h1{font-size:104px;font-weight:900;font-stretch:70%;line-height:.9;letter-spacing:-.01em;padding:40px 48px 0;text-transform:uppercase}
+.desk{position:absolute;left:48px;right:48px;bottom:40px;height:470px;display:grid;grid-template-columns:repeat(6,1fr) 1.9fr;gap:0;border:2px solid var(--ink);background:#D8D1C2}
+.strip{border-right:2px solid var(--ink);display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:14px}
+.lab{font-size:22px;font-weight:800;font-stretch:80%;text-transform:uppercase}
+.meter{width:26px;height:150px;background:var(--ink);display:flex;flex-direction:column-reverse;padding:3px;gap:3px}
+.meter i{height:12px;background:var(--grn)}
+.track{flex:1;width:8px;background:var(--ink);position:relative}
+.cap{position:absolute;left:50%;width:56px;height:30px;transform:translateX(-50%);border:2px solid var(--ink)}
+.master{padding:24px 28px;display:flex;flex-direction:column;gap:16px;background:var(--panel)}
+.master h2{font-size:34px;font-weight:900;font-stretch:80%;text-transform:uppercase}
+.field{border:2px solid var(--ink);padding:16px;font-size:22px;background:#F3EFE6}
+.go{background:var(--red);color:#fff;font-size:26px;font-weight:800;padding:18px;text-align:center;text-transform:uppercase}
+</style></head><body>
+<nav><b>MODAL STUDIO</b><ul><li>Channels</li><li>Free health check</li><li>How we work</li><li>Talk to us</li></ul></nav>
+<h1>Every channel,<br>one clean mix.</h1>
+<div class="desk">
+<div class="strip"><span class="lab">Website</span><div class="meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="track"><span class="cap" style="top:20%;background:var(--red)"></span></div></div>
+<div class="strip"><span class="lab">Google</span><div class="meter"><i></i><i></i><i></i><i style="background:var(--yel)"></i></div><div class="track"><span class="cap" style="top:50%;background:var(--yel)"></span></div></div>
+<div class="strip"><span class="lab">Search</span><div class="meter"><i></i><i></i><i></i><i></i><i></i></div><div class="track"><span class="cap" style="top:35%;background:var(--blue)"></span></div></div>
+<div class="strip"><span class="lab">Social</span><div class="meter"><i></i><i></i></div><div class="track"><span class="cap" style="top:65%;background:var(--grn)"></span></div></div>
+<div class="strip"><span class="lab">AI answers</span><div class="meter"><i style="background:var(--red)"></i></div><div class="track"><span class="cap" style="top:80%;background:#fff"></span></div></div>
+<div class="strip"><span class="lab">Follow-up</span><div class="meter"><i></i><i></i><i></i></div><div class="track"><span class="cap" style="top:55%;background:var(--ink)"></span></div></div>
+<div class="master"><h2>Master: your business</h2><div class="field">Business name</div><div class="field">Suburb</div><div class="go">Run the free check</div></div>
+</div></body></html>

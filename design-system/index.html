@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modal Studio Design System</title>
+<meta name="claude:search" content="A brand design system specimen for Modal Studio, a marketing and digital studio. It shows the logo lockup, colour palette, Anton and Hanken Grotesk type scale, buttons, form fields, a health-check scorecard, service rows and motion demos. Poster style: white paper, flat-pack yellow and black ink with giant condensed capitals, plus an all-yellow version, like a style guide or brand book.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="palettes.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  /* Specimen-only layout. Not part of the system. */
+  .sp-pal { position: fixed; z-index: 20; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; align-items: center; background: #121212; color: #F3F2EE; border: 3px solid #121212; font: 800 13px/1 var(--ms-font-text); text-transform: uppercase; letter-spacing: 0.06em; max-width: calc(100vw - 24px); }
+  .sp-pal__label { padding: 0 12px; }
+  .sp-pal button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; background: #121212; color: #F3F2EE; font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
+  .sp-pal button i { width: 14px; height: 14px; display: block; outline: 2px solid #F3F2EE; }
+  .sp-pal button[aria-pressed="true"] { background: #F3F2EE; color: #121212; }
+  .sp-pal button:focus-visible { outline: 3px solid #F3F2EE; outline-offset: -6px; }
+  @media (max-width: 560px) { .sp-pal__label { display: none; } .sp-pal button { padding: 0 10px; gap: 6px; } }
+  body { padding-bottom: 72px; }
+  .sp-hero { padding-top: var(--ms-space-7); padding-bottom: var(--ms-space-8); position: relative; }
+  .sp-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--ms-space-6); align-items: end; }
+  .sp-hero__stamp { position: absolute; right: var(--ms-gutter); top: 46%; }
+  .sp-hero__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--ms-space-5); margin-top: var(--ms-space-7); padding-top: var(--ms-space-5); border-top: var(--ms-rule-heavy) solid var(--ms-ink); }
+  .sp-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: var(--ms-space-6); align-items: end; margin-bottom: var(--ms-space-8); }
+  .sp-head p { margin: 0; }
+  .sp-colors { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: minmax(190px, auto); border: var(--ms-rule-heavy) solid var(--ms-ink); }
+  .sp-chip { padding: var(--ms-space-5); display: flex; flex-direction: column; justify-content: space-between; gap: var(--ms-space-4); border-right: var(--ms-rule-heavy) solid var(--ms-ink); border-bottom: var(--ms-rule-heavy) solid var(--ms-ink); }
+  .sp-chip h3 { font: 400 clamp(1.5rem, 2.4vw, 2.25rem)/1 var(--ms-font-display); text-transform: uppercase; margin: 0; }
+  .sp-chip p { margin: 0; font-size: var(--ms-type-small); max-width: 40ch; }
+  .sp-chip code { font: 700 var(--ms-type-small)/1 var(--ms-font-text); }
+  .sp-chip--big { grid-row: span 2; }
+  .sp-ramp { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: var(--ms-space-5); border: var(--ms-rule-heavy) solid var(--ms-ink); }
+  .sp-ramp div { min-height: 86px; padding: var(--ms-space-3); font-size: var(--ms-type-label); font-weight: 800; letter-spacing: var(--ms-tracking-label); text-transform: uppercase; display: flex; align-items: flex-end; }
+  .sp-type { display: grid; gap: 0; border-top: var(--ms-rule-heavy) solid var(--ms-ink); }
+  .sp-type__row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--ms-space-6); padding-block: var(--ms-space-6); border-bottom: var(--ms-rule-light) solid var(--ms-ink); align-items: baseline; }
+  .sp-type__meta { font-size: var(--ms-type-small); color: var(--ms-fg-soft); }
+  .sp-type__meta b { display: block; color: var(--ms-ink); font-weight: 800; text-transform: uppercase; letter-spacing: var(--ms-tracking-label); font-size: var(--ms-type-label); margin-bottom: var(--ms-space-2); }
+  .sp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ms-space-8); margin-top: var(--ms-space-8); }
+  .sp-alpha { font: 400 clamp(3rem, 7vw, 6rem)/0.95 var(--ms-font-display); text-transform: uppercase; overflow-wrap: anywhere; }
+  .sp-alpha--text { font: 700 clamp(2rem, 4vw, 3.25rem)/1.1 var(--ms-font-text); text-transform: none; letter-spacing: -0.02em; }
+  .sp-row { display: flex; flex-wrap: wrap; gap: var(--ms-space-4); align-items: center; }
+  .sp-states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ms-space-6); margin-top: var(--ms-space-7); }
+  .sp-states > div { display: grid; gap: var(--ms-space-3); align-content: start; justify-items: start; }
+  .sp-demo-label { font: 800 var(--ms-type-label)/1.2 var(--ms-font-text); text-transform: uppercase; letter-spacing: var(--ms-tracking-label); color: var(--ms-fg-soft); }
+  .sp-forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ms-space-6); margin-top: var(--ms-space-7); }
+  .sp-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--ms-space-8); align-items: start; }
+  .sp-logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: var(--ms-rule-heavy) solid var(--ms-ink); }
+  .sp-logos > div { min-height: 260px; display: grid; place-items: center; padding: var(--ms-space-6); border-right: var(--ms-rule-heavy) solid var(--ms-ink); }
+  .sp-logos > div:last-child { border-right: 0; }
+  .sp-logos .ms-logo { font-size: clamp(2rem, 3.6vw, 3.25rem); }
+  .sp-mono { display: flex; gap: var(--ms-space-5); align-items: end; margin-top: var(--ms-space-6); }
+  .sp-mono .ms-logo__mark { font: 400 1rem/1 var(--ms-font-display); }
+  .sp-motion { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: var(--ms-rule-heavy) solid currentColor; }
+  .sp-motion > div { padding: var(--ms-space-6) 0; border-bottom: var(--ms-rule-light) solid currentColor; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--ms-space-4); align-items: start; }
+  .sp-motion > div:nth-child(odd) { padding-right: var(--ms-space-6); border-right: var(--ms-rule-light) solid currentColor; }
+  .sp-motion > div:nth-child(even) { padding-left: var(--ms-space-6); }
+  .sp-motion h3 { font: 400 var(--ms-type-title)/1 var(--ms-font-display); text-transform: uppercase; margin: 0 0 var(--ms-space-2); }
+  .sp-motion p { margin: 0; color: var(--ms-stock-soft); max-width: 46ch; }
+  .sp-motion code { color: var(--ms-white); font: 700 var(--ms-type-small)/1.5 var(--ms-font-text); }
+  .sp-stage { grid-column: 1 / -1; min-height: 150px; display: grid; align-items: center; justify-items: start; margin-top: var(--ms-space-3); }
+  .sp-stage .ms-display { font-size: clamp(2.75rem, 6vw, 5rem); }
+  .sp-tokens { width: 100%; border-collapse: collapse; margin-top: var(--ms-space-7); font-size: var(--ms-type-small); }
+  .sp-tokens th, .sp-tokens td { text-align: left; padding: var(--ms-space-3) var(--ms-space-4) var(--ms-space-3) 0; border-bottom: var(--ms-rule-light) solid currentColor; vertical-align: top; }
+  .sp-tokens th { font: 800 var(--ms-type-label)/1.2 var(--ms-font-text); text-transform: uppercase; letter-spacing: var(--ms-tracking-label); }
+  .sp-space { display: flex; align-items: flex-end; gap: var(--ms-space-4); flex-wrap: wrap; margin-top: var(--ms-space-6); }
+  .sp-space div { background: var(--ms-ink); }
+  .sp-space span { display: block; margin-top: var(--ms-space-2); font-size: var(--ms-type-label); font-weight: 800; }
+  .sp-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: var(--ms-rule-heavy) solid var(--ms-ink); }
+  .sp-rules > div { padding: var(--ms-space-6); }
+  .sp-rules > div + div { border-left: var(--ms-rule-heavy) solid var(--ms-ink); }
+  .sp-rules ul { margin: var(--ms-space-5) 0 0; padding: 0; list-style: none; display: grid; gap: var(--ms-space-4); }
+  .sp-rules li { display: grid; grid-template-columns: 28px 1fr; gap: var(--ms-space-3); }
+  .sp-rules li svg { width: 24px; height: 24px; margin-top: 2px; }
+  .sp-close { padding-block: var(--ms-section); }
+  .sp-close__bar { margin-top: var(--ms-space-7); max-width: 1100px; }
+  .sp-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--ms-space-4); padding-block: var(--ms-space-6); border-top: var(--ms-rule-heavy) solid var(--ms-yellow); font-size: var(--ms-type-small); color: var(--ms-stock-soft); }
+  .sp-menu-btn { background: none; border: var(--ms-rule-heavy) solid var(--ms-ink); width: 48px; height: 48px; display: grid; place-items: center; cursor: pointer; }
+  .sp-menu-btn svg { width: 24px; height: 24px; }
+  @media (max-width: 960px) {
+    .sp-head, .sp-split, .sp-pair { grid-template-columns: 1fr; gap: var(--ms-space-6); }
+    .sp-colors { grid-template-columns: 1fr 1fr; }
+    .sp-chip--big { grid-column: 1 / -1; grid-row: auto; min-height: 220px; }
+    .sp-states, .sp-forms, .sp-logos { grid-template-columns: 1fr; }
+    .sp-logos > div { border-right: 0; border-bottom: var(--ms-rule-heavy) solid var(--ms-ink); }
+    .sp-logos > div:last-child { border-bottom: 0; }
+    .sp-motion { grid-template-columns: 1fr; }
+    .sp-motion > div:nth-child(odd), .sp-motion > div:nth-child(even) { padding-inline: 0; border-right: 0; }
+    .sp-rules { grid-template-columns: 1fr; }
+    .sp-rules > div + div { border-left: 0; border-top: var(--ms-rule-heavy) solid var(--ms-ink); }
+    .sp-type__row { grid-template-columns: 1fr; gap: var(--ms-space-3); }
+    .sp-ramp { grid-template-columns: repeat(3, 1fr); }
+    .sp-hero__stamp { position: static; margin-top: var(--ms-space-5); }
+    .sp-tokens { display: block; overflow-x: auto; }
+  }
+  @media (max-width: 560px) {
+    .sp-colors { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="ms-skip" href="#main">Skip to content</a>
+<div class="sp-pal" role="group" aria-label="Version">
+  <span class="sp-pal__label">Version</span>
+  <button type="button" data-pal="white" aria-pressed="true"><i style="background:linear-gradient(90deg,#FFFFFF 0 60%,#FFD21F 60%)"></i>Yellow on white</button>
+  <button type="button" data-pal="full" aria-pressed="false"><i style="background:#FFD21F"></i>Full yellow</button>
+</div>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="square"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3z" fill="currentColor"/><path d="M12 10v5M12 17.2v.6" stroke="#F3F2EE" stroke-width="2.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="square"/></symbol>
+</svg>
+
+<header class="ms-wrap">
+  <nav class="ms-nav" aria-label="Design system">
+    <a class="ms-logo" href="#main"><span class="ms-logo__mark" aria-hidden="true">M</span>Modal Studio</a>
+    <ul class="ms-nav__links">
+      <li><a href="#colour">Colour</a></li>
+      <li><a href="#type">Type</a></li>
+      <li><a href="#components">Components</a></li>
+      <li><a href="#motion">Motion</a></li>
+      <li><a href="#rules">Rules</a></li>
+    </ul>
+    <a class="ms-btn ms-btn--sm" href="#close">Free health check</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- Hero: the brand at full volume -->
+  <section class="ms-wrap sp-hero" aria-labelledby="hero-title">
+    <h1 class="ms-mega ms-reveal-lines" id="hero-title" data-reveal>
+      <span><span style="--i:0">Be found.</span></span>
+      <span><span style="--i:1">Be chosen.</span></span>
+      <span><span class="ms-hit" style="--i:2">Be kept.</span></span>
+    </h1>
+    <div class="sp-hero__stamp"><span class="ms-stamp" data-stamp>Design system v2</span></div>
+    <div class="sp-hero__foot">
+      <p class="ms-lede">The visual language of Modal Studio: a Melbourne studio running websites, Google, search, social and AI answers as one system for small business. Built loud, read in a second.</p>
+      <p class="ms-small" style="margin:0">tokens.css · components.css · DESIGN.md<br>December 2026</p>
+    </div>
+  </section>
+
+  <div class="ms-ticker" aria-hidden="true">
+    <div class="ms-ticker__track">
+      <span class="ms-ticker__item">Website</span><span class="ms-ticker__item">Google profile</span><span class="ms-ticker__item">Local search</span><span class="ms-ticker__item">Social</span><span class="ms-ticker__item">AI answers</span><span class="ms-ticker__item">Leads &amp; follow-up</span>
+      <span class="ms-ticker__item">Website</span><span class="ms-ticker__item">Google profile</span><span class="ms-ticker__item">Local search</span><span class="ms-ticker__item">Social</span><span class="ms-ticker__item">AI answers</span><span class="ms-ticker__item">Leads &amp; follow-up</span>
+    </div>
+  </div>
+
+  <!-- Logo -->
+  <section class="ms-section ms-wrap" aria-labelledby="logo-title">
+    <div class="sp-head">
+      <h2 class="ms-display" id="logo-title">The <span class="ms-hit">mark</span></h2>
+      <p class="ms-body">A yellow block framed in ink holds the M, then the name in Anton caps. On a yellow ground the block flips to ink with a yellow M. Placeholder lockup until a commissioned logo exists.</p>
+    </div>
+    <div class="sp-logos">
+      <div><span class="ms-logo"><span class="ms-logo__mark" aria-hidden="true">M</span>Modal Studio</span></div>
+      <div class="ms-section--ink"><span class="ms-logo"><span class="ms-logo__mark" aria-hidden="true">M</span>Modal Studio</span></div>
+      <div class="ms-section--yellow"><span class="ms-logo"><span class="ms-logo__mark" aria-hidden="true">M</span>Modal Studio</span></div>
+    </div>
+    <div class="sp-mono" aria-label="Monogram sizes">
+      <span class="ms-logo__mark" style="width:96px;height:96px;font-size:72px" aria-hidden="true">M</span>
+      <span class="ms-logo__mark" style="width:48px;height:48px;font-size:36px" aria-hidden="true">M</span>
+      <span class="ms-logo__mark" style="width:24px;height:24px;font-size:18px" aria-hidden="true">M</span>
+      <span class="ms-small">Monogram: 96 / 48 / 24 px. Favicon and social avatar.</span>
+    </div>
+  </section>
+
+  <!-- Colour -->
+  <section class="ms-section ms-section--alt" id="colour" aria-labelledby="colour-title">
+    <div class="ms-wrap">
+      <div class="sp-head">
+        <h2 class="ms-display" id="colour-title"><span data-k="cTitle">White ground.</span> <span class="ms-hit" data-k="cHit">Yellow hits.</span></h2>
+        <p class="ms-body"><span data-k="cBody">White, ink and flat-pack yellow do all the work. Yellow arrives in solid blocks: the action, one line of every headline, the stamp, the closing section. Status colours exist only inside the health check.</span></p>
+      </div>
+      <div class="sp-colors">
+        <div class="sp-chip sp-chip--big" style="background:var(--ms-yellow)">
+          <h3>Flat-pack Yellow</h3>
+          <p>Buttons, the headline hit, stamps, the ticker band, the closing section. Always with ink text on it (12.9:1). Never as text or thin lines on white.</p>
+          <code>#FFD21F · --ms-yellow</code>
+        </div>
+        <div class="sp-chip" style="background:var(--ms-white)">
+          <h3 data-k="gName">Stock White</h3>
+          <p data-k="gUse">Default ground for every page.</p>
+          <code>#FFFFFF · --ms-white</code>
+        </div>
+        <div class="sp-chip" style="background:var(--ms-ink);color:var(--ms-white);border-right:0">
+          <h3>Poster Ink</h3>
+          <p>Text, rules, inverse sections.</p>
+          <code>#121212 · --ms-ink</code>
+        </div>
+        <div class="sp-chip" style="background:var(--ms-off-white)">
+          <h3>Off-white</h3>
+          <p>Alternate section ground.</p>
+          <code>#F3F2EE · --ms-off-white</code>
+        </div>
+        <div class="sp-chip" style="background:var(--ms-ink-soft);color:#fff;border-right:0">
+          <h3>Faded Ink</h3>
+          <p>Secondary text: 10.4:1 on white, 7.2:1 on yellow.</p>
+          <code>#45413A · --ms-ink-soft</code>
+        </div>
+      </div>
+      <div class="sp-ramp" aria-label="Supporting colours">
+        <div style="background:var(--ms-stock-soft)">Faded Stock #D6D3CC</div>
+        <div style="background:var(--ms-ink-mute)">Worn Ink #8A847A</div>
+        <div style="background:#F4C300">Deep Yellow #F4C300</div>
+        <div style="background:var(--ms-green);color:#fff">Good #1E7A49</div>
+        <div style="background:var(--ms-orange)">Fix soon #F28C00</div>
+        <div style="background:var(--ms-red);color:#fff">Urgent #D42A1E</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Type -->
+  <section class="ms-section ms-wrap" id="type" aria-labelledby="type-title">
+    <div class="sp-head">
+      <h2 class="ms-display" id="type-title">Shout,<br><span class="ms-hit">then explain.</span></h2>
+      <p class="ms-body">Anton shouts in caps, set tight and stacked like a street poster. Hanken Grotesk explains in plain sentences an owner reads between jobs. Nothing in between: no third face, no italics for effect.</p>
+    </div>
+    <div class="sp-type">
+      <div class="sp-type__row">
+        <div class="sp-type__meta"><b>Mega</b>Anton · clamp(72px → 216px)<br>Leading 0.88 · hero only</div>
+        <div class="ms-mega" style="font-size:clamp(3.5rem,9vw,8.5rem)">Every channel</div>
+      </div>
+      <div class="sp-type__row">
+        <div class="sp-type__meta"><b>Display</b>Anton · clamp(52px → 128px)<br>Section openers</div>
+        <div class="ms-display">Get found on Google</div>
+      </div>
+      <div class="sp-type__row">
+        <div class="sp-type__meta"><b>Headline</b>Anton · clamp(36px → 64px)<br>Rows, channel names</div>
+        <div class="ms-headline">Website &amp; Google profile</div>
+      </div>
+      <div class="sp-type__row">
+        <div class="sp-type__meta"><b>Title</b>Anton · clamp(24px → 34px)<br>Card heads, scorecard</div>
+        <div class="ms-title">Health check · Example Bakery, Brunswick</div>
+      </div>
+      <div class="sp-type__row">
+        <div class="sp-type__meta"><b>Lede</b>Hanken 400 · clamp(20px → 24px)<br>Max 36ch</div>
+        <p class="ms-lede">We look after the places customers find you, so you can get back to running the place they walk into.</p>
+      </div>
+      <div class="sp-type__row">
+        <div class="sp-type__meta"><b>Body</b>Hanken 400 · 17px / 1.5<br>Max 68ch</div>
+        <p class="ms-body" style="margin:0">Your free health check looks at your website, Google Business Profile, socials, local search and what AI assistants say about you. You get a one-page scorecard and three things you can fix this week, written for you and not for marketers.</p>
+      </div>
+      <div class="sp-type__row">
+        <div class="sp-type__meta"><b>Label</b>Hanken 800 · 13px · +0.08em<br>Uppercase, buttons and tags</div>
+        <span class="ms-label">Free · one page · ready in 48 hours</span>
+      </div>
+    </div>
+    <div class="sp-pair">
+      <div><p class="sp-demo-label">Anton</p><p class="sp-alpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</p></div>
+      <div><p class="sp-demo-label">Hanken Grotesk</p><p class="sp-alpha sp-alpha--text">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk 0123456789 &amp; $ %</p></div>
+    </div>
+  </section>
+
+  <!-- Components -->
+  <section class="ms-section ms-section--alt" id="components" aria-labelledby="comp-title">
+    <div class="ms-wrap">
+      <div class="sp-head">
+        <h2 class="ms-display" id="comp-title">Built like <span class="ms-hit">signage.</span></h2>
+        <p class="ms-body">Square corners, 3px ink borders, no shadows. Hover is an ink flood from the left; focus is a 3px ink outline offset 3px. Every control works with a keyboard and says what it does.</p>
+      </div>
+
+      <h3 class="ms-headline">Buttons</h3>
+      <div class="sp-states">
+        <div><span class="sp-demo-label">Primary · Yellow</span><a class="ms-btn" href="#close"><span class="ms-btn__text">Check my business</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div><span class="sp-demo-label">Secondary · Ink</span><a class="ms-btn ms-btn--ink" href="#components"><span class="ms-btn__text">See how it works</span></a></div>
+        <div><span class="sp-demo-label">Line</span><a class="ms-btn ms-btn--line" href="#components"><span class="ms-btn__text">Our process</span></a></div>
+        <div><span class="sp-demo-label">Large</span><a class="ms-btn ms-btn--lg" href="#close"><span class="ms-btn__text">Get my free check</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div><span class="sp-demo-label">Loading</span><button class="ms-btn" aria-busy="true" type="button"><span class="ms-btn__text">Checking</span></button></div>
+        <div><span class="sp-demo-label">Disabled</span><button class="ms-btn" disabled type="button"><span class="ms-btn__text">Check my business</span></button></div>
+      </div>
+      <p style="margin-top:var(--ms-space-6)">Inline link: read the <a class="ms-link" href="#rules">house rules</a> before adding a new accent.</p>
+
+      <h3 class="ms-headline" style="margin-top:var(--ms-space-9)">Fields</h3>
+      <div class="sp-forms">
+        <div class="ms-field">
+          <label class="ms-field__label" for="f1">Business name</label>
+          <input class="ms-input" id="f1" placeholder="e.g. Sunny's Bakery">
+          <span class="ms-field__hint">As it appears on Google.</span>
+        </div>
+        <div class="ms-field">
+          <label class="ms-field__label" for="f2">Suburb</label>
+          <input class="ms-input" id="f2" value="Brunswik" aria-invalid="true" aria-describedby="f2e">
+          <span class="ms-field__error" id="f2e"><svg aria-hidden="true"><use href="#i-alert"/></svg>We couldn't find that suburb. Check the spelling, or try a postcode.</span>
+        </div>
+        <div class="ms-field">
+          <label class="ms-field__label" for="f3">Website (optional)</label>
+          <input class="ms-input" id="f3" placeholder="Not set up yet" disabled>
+          <span class="ms-field__hint">Disabled state.</span>
+        </div>
+      </div>
+
+      <h3 class="ms-headline" style="margin-top:var(--ms-space-9);margin-bottom:var(--ms-space-5)">Check bar</h3>
+      <form class="ms-checkbar" onsubmit="event.preventDefault()" aria-label="Free health check">
+        <label class="ms-skip" for="cb1">Business name</label><input class="ms-input" id="cb1" placeholder="Business name" autocomplete="organization">
+        <label class="ms-skip" for="cb2">Suburb</label><input class="ms-input" id="cb2" placeholder="Suburb or postcode">
+        <button class="ms-btn" type="submit"><span class="ms-btn__text">Check my business</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+      <p class="ms-small" style="margin-top:var(--ms-space-3)">The primary conversion: the action lives in the hero as a working form, never only a link to one.</p>
+
+      <h3 class="ms-headline" style="margin-top:var(--ms-space-9);margin-bottom:var(--ms-space-5)">Stamps</h3>
+      <div class="sp-row" style="gap:var(--ms-space-6)">
+        <span class="ms-stamp">Every channel</span>
+        <span class="ms-stamp ms-stamp--ink">Free check</span>
+        <span class="ms-stamp ms-stamp--white">Melbourne made</span>
+        <span class="ms-stamp ms-stamp--flat">New</span>
+      </div>
+      <p class="ms-small" style="margin-top:var(--ms-space-4)">One stamp per viewport. Tilted −4°, always overlapping an edge or a photo, like a sticker slapped on a poster.</p>
+
+      <div class="sp-split" style="margin-top:var(--ms-space-9)">
+        <div>
+          <h3 class="ms-headline">Health-check scorecard</h3>
+          <p class="ms-body">The signature component and the brand's proof mechanism: every channel gets a status, always a word plus a colour plus an icon. Rows flip in one by one. Business and results shown here are examples.</p>
+          <p><button class="ms-btn ms-btn--line ms-btn--sm" type="button" data-replay="score"><svg aria-hidden="true"><use href="#i-replay"/></svg><span class="ms-btn__text">Replay</span></button></p>
+        </div>
+        <div class="ms-score" data-flip id="score">
+          <div class="ms-score__head"><span class="ms-title">Example Bakery · Brunswick</span><span class="ms-label">Example</span></div>
+          <div class="ms-score__row"><div><span class="ms-score__channel">Website</span><span class="ms-score__note">Loads fast, clear call to action.</span></div><span class="ms-status ms-status--good" style="--i:0"><svg aria-hidden="true"><use href="#i-check"/></svg>Good</span></div>
+          <div class="ms-score__row"><div><span class="ms-score__channel">Google profile</span><span class="ms-score__note">No photos since March, 12 reviews.</span></div><span class="ms-status ms-status--warn" style="--i:1"><svg aria-hidden="true"><use href="#i-alert"/></svg>Fix soon</span></div>
+          <div class="ms-score__row"><div><span class="ms-score__channel">Local search</span><span class="ms-score__note">Page two for "bakery Brunswick".</span></div><span class="ms-status ms-status--warn" style="--i:2"><svg aria-hidden="true"><use href="#i-alert"/></svg>Fix soon</span></div>
+          <div class="ms-score__row"><div><span class="ms-score__channel">Social</span><span class="ms-score__note">Last post 9 weeks ago.</span></div><span class="ms-status ms-status--bad" style="--i:3"><svg aria-hidden="true"><use href="#i-cross"/></svg>Urgent</span></div>
+          <div class="ms-score__row"><div><span class="ms-score__channel">AI answers</span><span class="ms-score__note">Not named when asked for local bakeries.</span></div><span class="ms-status ms-status--bad" style="--i:4"><svg aria-hidden="true"><use href="#i-cross"/></svg>Not listed</span></div>
+          <div class="ms-score__foot">Example only. 3 quick wins included with every real check.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Channel list on ink -->
+  <section class="ms-section ms-section--ink" aria-labelledby="channels-title">
+    <div class="ms-wrap">
+      <div class="sp-head">
+        <h2 class="ms-display" id="channels-title">Channel <span class="ms-hit">rows</span></h2>
+        <p class="ms-body" >Services are poster rows, never a grid of equal cards. Hover floods the row yellow. Shown on the ink ground; the same component runs on paper.</p>
+      </div>
+      <ul class="ms-channels">
+        <li class="ms-channel"><a href="#channels-title"><span class="ms-channel__name">Website</span><span class="ms-channel__desc">Fast, clear sites that turn a visit into a call or a booking.</span><svg class="ms-channel__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li class="ms-channel"><a href="#channels-title"><span class="ms-channel__name">Google &amp; search</span><span class="ms-channel__desc">Business Profile, reviews and local SEO, so you show up when people nearby search.</span><svg class="ms-channel__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li class="ms-channel"><a href="#channels-title"><span class="ms-channel__name">Social</span><span class="ms-channel__desc">A steady rhythm of posts that sound like you.</span><svg class="ms-channel__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li class="ms-channel"><a href="#channels-title"><span class="ms-channel__name">AI answers</span><span class="ms-channel__desc">Get named when customers ask ChatGPT or Google's AI for someone like you.</span><svg class="ms-channel__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li class="ms-channel"><a href="#channels-title"><span class="ms-channel__name">Leads &amp; follow-up</span><span class="ms-channel__desc">Every enquiry answered and every customer brought back.</span><svg class="ms-channel__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Motion -->
+  <section class="ms-section ms-section--ink" id="motion" aria-labelledby="motion-title" style="padding-top:0">
+    <div class="ms-wrap">
+      <div class="sp-head">
+        <h2 class="ms-display" id="motion-title">Motion is <span class="ms-hit">print.</span></h2>
+        <p class="ms-body" >Things get pasted, stamped and flooded, the way a poster goes up. Fast out, hard settle, no floaty drift. Everything is visible by default and still under reduced motion.</p>
+      </div>
+      <div class="sp-motion">
+        <div>
+          <div><h3>Line paste</h3><p>Headline lines rise out of a mask, 80ms apart. <code>--ms-ease-out · 900ms</code></p></div>
+          <button class="ms-btn ms-btn--line ms-btn--sm" type="button" data-replay="m1" aria-label="Replay line paste"><svg aria-hidden="true"><use href="#i-replay"/></svg></button>
+          <div class="sp-stage"><p class="ms-display ms-reveal-lines" id="m1" data-reveal><span><span style="--i:0">Be found.</span></span><span><span class="ms-hit" style="--i:1">Be kept.</span></span></p></div>
+        </div>
+        <div>
+          <div><h3>Stamp</h3><p>Drops from 135% scale with one overshoot. One per viewport. <code>--ms-ease-stamp · 640ms</code></p></div>
+          <button class="ms-btn ms-btn--line ms-btn--sm" type="button" data-replay="m2" aria-label="Replay stamp"><svg aria-hidden="true"><use href="#i-replay"/></svg></button>
+          <div class="sp-stage"><span class="ms-stamp" id="m2" data-stamp>Free health check</span></div>
+        </div>
+        <div>
+          <div><h3>Ink flood</h3><p>Hover fills buttons and rows from the left; leaving drains to the right. <code>--ms-ease-in-out · 320ms</code></p></div>
+          <span></span>
+          <div class="sp-stage"><a class="ms-btn" href="#motion"><span class="ms-btn__text">Hover me</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+        <div>
+          <div><h3>Ticker</h3><p>Channel names run in one continuous line. Pauses on hover, stops under reduced motion. <code>linear · 38s loop</code></p></div>
+          <span></span>
+          <div class="sp-stage" style="width:100%;color:var(--ms-ink)"><div class="ms-ticker" style="width:100%" aria-hidden="true"><div class="ms-ticker__track"><span class="ms-ticker__item">Website</span><span class="ms-ticker__item">Google</span><span class="ms-ticker__item">Social</span><span class="ms-ticker__item">AI answers</span><span class="ms-ticker__item">Website</span><span class="ms-ticker__item">Google</span><span class="ms-ticker__item">Social</span><span class="ms-ticker__item">AI answers</span></div></div></div>
+        </div>
+      </div>
+      <table class="sp-tokens">
+        <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>--ms-ease-out</td><td>cubic-bezier(0.16, 1, 0.3, 1)</td><td>Reveals, settles, arrows</td></tr>
+          <tr><td>--ms-ease-in-out</td><td>cubic-bezier(0.65, 0, 0.35, 1)</td><td>Floods, wipes, slides</td></tr>
+          <tr><td>--ms-ease-stamp</td><td>cubic-bezier(0.34, 1.56, 0.64, 1)</td><td>The stamp only</td></tr>
+          <tr><td>--ms-dur-quick / base / slow / reveal</td><td>180 / 320 / 640 / 900ms</td><td>State · hover · stamp · headline</td></tr>
+          <tr><td>--ms-stagger</td><td>80ms</td><td>Between headline lines and list rows</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Layout & space -->
+  <section class="ms-section ms-wrap" aria-labelledby="space-title">
+    <div class="sp-head">
+      <h2 class="ms-display" id="space-title">Room <span class="ms-hit">to shout.</span></h2>
+      <p class="ms-body">4px base. Tight inside a group, huge between sections. Content sits on a 1440px max width with a fluid 20 to 48px gutter. Headlines can break the gutter; body copy never does.</p>
+    </div>
+    <div class="sp-space" aria-label="Spacing scale">
+      <div><div style="width:4px;height:4px"></div><span>4</span></div>
+      <div><div style="width:8px;height:8px"></div><span>8</span></div>
+      <div><div style="width:12px;height:12px"></div><span>12</span></div>
+      <div><div style="width:16px;height:16px"></div><span>16</span></div>
+      <div><div style="width:24px;height:24px"></div><span>24</span></div>
+      <div><div style="width:32px;height:32px"></div><span>32</span></div>
+      <div><div style="width:48px;height:48px"></div><span>48</span></div>
+      <div><div style="width:64px;height:64px"></div><span>64</span></div>
+      <div><div style="width:96px;height:96px"></div><span>96</span></div>
+      <div><div style="width:128px;height:128px"></div><span>128</span></div>
+    </div>
+  </section>
+
+  <!-- Rules -->
+  <section class="ms-section ms-section--alt" id="rules" aria-labelledby="rules-title">
+    <div class="ms-wrap">
+      <div class="sp-head">
+        <h2 class="ms-display" id="rules-title">House <span class="ms-hit">rules</span></h2>
+        <p class="ms-body">The lines that keep Modal from sliding back into a generic agency template.</p>
+      </div>
+      <div class="sp-rules">
+        <div>
+          <h3 class="ms-headline">Do</h3>
+          <ul>
+            <li><svg aria-hidden="true" style="color:var(--ms-green)"><use href="#i-check"/></svg><span><span data-k="rule1">Stack headlines in Anton caps and set exactly one line on a yellow slab.</span></span></li>
+            <li><svg aria-hidden="true" style="color:var(--ms-green)"><use href="#i-check"/></svg><span>Put the health-check form in the first viewport as a working form.</span></li>
+            <li><svg aria-hidden="true" style="color:var(--ms-green)"><use href="#i-check"/></svg><span>Use real photos of owners in their own shopfronts, cropped hard, in full colour.</span></li>
+            <li><svg aria-hidden="true" style="color:var(--ms-green)"><use href="#i-check"/></svg><span>Divide with 3px ink rules. Show structure, don't box it.</span></li>
+            <li><svg aria-hidden="true" style="color:var(--ms-green)"><use href="#i-check"/></svg><span>Write like you'd talk to the owner across the counter. Australian English.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="ms-headline">Don't</h3>
+          <ul>
+            <li><svg aria-hidden="true" style="color:var(--ms-red)"><use href="#i-cross"/></svg><span>No rounded corners, drop shadows, gradients or glass. It's print.</span></li>
+            <li><svg aria-hidden="true" style="color:var(--ms-red)"><use href="#i-cross"/></svg><span>No grids of equal icon cards for services. Use channel rows.</span></li>
+            <li><svg aria-hidden="true" style="color:var(--ms-red)"><use href="#i-cross"/></svg><span>Never set yellow text or thin yellow lines on white. Yellow is a block; ink is the text.</span></li>
+            <li><svg aria-hidden="true" style="color:var(--ms-red)"><use href="#i-cross"/></svg><span>No AI sparkle, robots or glowing tech. That's Irithal's world, not Modal's.</span></li>
+            <li><svg aria-hidden="true" style="color:var(--ms-red)"><use href="#i-cross"/></svg><span>No invented results, logos or testimonials. Label every example.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Close -->
+  <section class="ms-section--yellow sp-close" id="close" aria-labelledby="close-title">
+    <div class="ms-wrap">
+      <h2 class="ms-mega" id="close-title" style="font-size:clamp(3.5rem,11vw,10rem)">How's your<br><span class="ms-hit">business looking?</span></h2>
+      <form class="ms-checkbar sp-close__bar" onsubmit="event.preventDefault()" aria-label="Free health check">
+        <label class="ms-skip" for="cc1">Business name</label><input class="ms-input" id="cc1" placeholder="Business name" autocomplete="organization">
+        <label class="ms-skip" for="cc2">Suburb</label><input class="ms-input" id="cc2" placeholder="Suburb or postcode">
+        <button class="ms-btn" type="submit"><span class="ms-btn__text">Check my business</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="ms-section--ink">
+  <div class="ms-wrap sp-foot">
+    <span class="ms-logo" style="font-size:1.5rem;color:var(--ms-white)"><span class="ms-logo__mark" aria-hidden="true">M</span>Modal Studio</span>
+    <span>Design system v2 · Melbourne · Sister studio to Irithal</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('[data-reveal], [data-stamp], [data-flip]');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    }, { threshold: 0.35 });
+    els.forEach(function (e) { io.observe(e); });
+    document.querySelectorAll('[data-replay]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = document.getElementById(b.getAttribute('data-replay'));
+        t.classList.remove('is-in'); void t.offsetWidth;
+        requestAnimationFrame(function () { requestAnimationFrame(function () { t.classList.add('is-in'); }); });
+      });
+    });
+  })();
+
+  (function () {
+    var P = {
+      white: { cTitle: 'White ground.', cHit: 'Yellow hits.', cBody: 'White, ink and flat-pack yellow do all the work. Yellow arrives in solid blocks: the action, one line of every headline, the stamp, the closing section. Status colours exist only inside the health check.', gName: 'Stock White', gUse: 'Default ground for every page.', rule1: 'Stack headlines in Anton caps and set exactly one line on a yellow slab.' },
+      full:  { cTitle: 'Yellow ground.', cHit: 'White hits.', cBody: 'The whole page is flat-pack yellow. White arrives as the splash: one outlined white line in every headline, the stamp, the ticker band, inputs and the scorecard. Ink does the text.', gName: 'Stock White', gUse: 'The splash: headline hits, stamps, ticker, inputs.', rule1: 'Stack headlines in Anton caps and set exactly one line in ink-outlined white.' }
+    };
+    var btns = document.querySelectorAll('[data-pal]');
+    function set(name, push) {
+      if (!P[name]) return;
+      if (name === 'white') document.documentElement.removeAttribute('data-palette');
+      else document.documentElement.setAttribute('data-palette', name);
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-pal') === name)); });
+      document.querySelectorAll('[data-k]').forEach(function (el) { el.textContent = P[name][el.getAttribute('data-k')]; });
+      if (push) try { history.replaceState(null, '', '#' + name); } catch (e) { location.hash = name; }
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-pal'), true); }); });
+    function fromHash() { var h = location.hash.slice(1); if (P[h]) set(h, false); }
+    addEventListener('hashchange', fromHash); fromHash();
+  })();
+</script>
+</body>
+</html>
