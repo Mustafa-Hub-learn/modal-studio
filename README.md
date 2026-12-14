@@ -8,7 +8,13 @@ Design system and landing page for **Modal Studio**, a Melbourne marketing and d
 - [design-system/](design-system/): `tokens.css`, `components.css`, `palettes.css` (Full Yellow) and a live specimen (`index.html`)
 - [landing/](landing/): the landing page (Yellow on White)
 
-## Live previews (private Claude artifacts)
+## Live site
+
+https://modal-studio.pages.dev (Cloudflare Pages, project `modal-studio`). Design system specimen: https://modal-studio.pages.dev/design-system/
+
+Deploy: `sh build.sh` then `npx wrangler pages deploy dist --project-name modal-studio --branch main`.
+
+## Private previews (Claude artifacts)
 
 - Landing page: https://claude.ai/artifact/A5on3Va5NyoU3FnLjxpNdm
 - Design system specimen: https://claude.ai/artifact/HMkKNPShhqjXWmxZYzHWEp
