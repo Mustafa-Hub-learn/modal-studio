@@ -8,6 +8,11 @@ Design system and landing page for **Modal Studio**, a Melbourne marketing and d
 - [design-system/](design-system/): `tokens.css`, `components.css`, `palettes.css` (Full Yellow) and a live specimen (`index.html`)
 - [landing/](landing/): the landing page (Yellow on White)
 
+## Live previews (private Claude artifacts)
+
+- Landing page: https://claude.ai/artifact/A5on3Va5NyoU3FnLjxpNdm
+- Design system specimen: https://claude.ai/artifact/HMkKNPShhqjXWmxZYzHWEp
+
 ## Run it locally
 
 Any static server from the repo root, for example:

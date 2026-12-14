@@ -19,8 +19,16 @@
   var rows = Array.prototype.slice.call(document.querySelectorAll('[data-path]'));
   function setActive(row) { rows.forEach(function (r) { r.classList.toggle('is-active', r === row); }); }
   if (rows.length && 'IntersectionObserver' in window) {
+    var inBand = new Set();
     var pathIo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) setActive(e.target); });
+      entries.forEach(function (e) { if (e.isIntersecting) inBand.add(e.target); else inBand.delete(e.target); });
+      if (!inBand.size) return; /* keep the last hit until another row reaches the middle */
+      var mid = window.innerHeight / 2, best = null, bestD = Infinity;
+      inBand.forEach(function (r) {
+        var b = r.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - mid);
+        if (d < bestD) { bestD = d; best = r; }
+      });
+      setActive(best);
     }, { rootMargin: '-42% 0px -42% 0px' });
     rows.forEach(function (r) { pathIo.observe(r); });
   } else if (rows.length) {
