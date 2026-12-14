@@ -137,3 +137,4 @@ html, body { overflow-x: clip; }
    and form are never hidden: the visitor can type immediately. */
 .js .lp-hero .ms-stamp[data-stamp] { transition-delay: 1150ms, 1150ms; }
 .js .lp-hero .ms-score[data-flip] .ms-status { transition-delay: calc(520ms + var(--i, 0) * 140ms); }
+.lp-privacy { margin: var(--ms-space-2) 0 0; }

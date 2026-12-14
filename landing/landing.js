@@ -45,6 +45,8 @@
   }
 
   /* ---- Two-step health-check form ---- */
+  var INBOX = 'modalstudioau@gmail.com';
+  var INBOX_ENDPOINT = 'https://formsubmit.co/ajax/' + INBOX;
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function isPhone(v) { var d = v.replace(/[\s()+-]/g, ''); return /^\d{8,12}$/.test(d); }
 
@@ -93,12 +95,36 @@
         showError(c ? 'That doesn’t look like an email or mobile number. Check it and try again.' : 'Add an email or mobile so we can send your results.', [f.contact]);
         return;
       }
-      /* Not connected yet: send { business, suburb, contact } to the form endpoint here. */
-      step2.hidden = true;
-      form.querySelector('[data-done-text]').textContent =
-        'We’ll check ' + f.business.value.trim() + ' in ' + f.suburb.value.trim() +
-        ' across every channel and send your one-page results to ' + c + '.';
-      done.hidden = false; done.focus();
+      /* Send to the Modal Studio shared inbox via FormSubmit (form-to-email). */
+      var btn = step2.querySelector('button');
+      btn.setAttribute('aria-busy', 'true'); btn.disabled = true;
+      var payload = {
+        _subject: 'Health check request: ' + f.business.value.trim() + ' (' + f.suburb.value.trim() + ')',
+        _template: 'table',
+        _captcha: 'false',
+        _honey: form.elements._honey ? form.elements._honey.value : '',
+        business: f.business.value.trim(),
+        suburb: f.suburb.value.trim(),
+        contact: c,
+        page: location.href
+      };
+      if (EMAIL.test(c)) payload._replyto = c;
+      fetch(INBOX_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        step2.hidden = true;
+        form.querySelector('[data-done-text]').textContent =
+          'We\u2019ll check ' + payload.business + ' in ' + payload.suburb +
+          ' across every channel and send your one-page results to ' + c + '.';
+        done.hidden = false; done.focus();
+      }).catch(function () {
+        showError('That didn\u2019t send. Try again, or email us at ' + INBOX + '.', [f.contact]);
+      }).then(function () {
+        btn.removeAttribute('aria-busy'); btn.disabled = false;
+      });
     });
 
     form.querySelector('[data-reset]').addEventListener('click', function () {
