@@ -24,7 +24,7 @@
 /* The closing section becomes ink so it still reads as an ending */
 [data-palette="full"] .ms-section--yellow { background: var(--ms-ink); color: var(--ms-yellow); --ms-focus: var(--ms-yellow); }
 [data-palette="full"] .ms-section--yellow .ms-btn { --btn-bg: var(--ms-yellow); --btn-fg: var(--ms-ink); --btn-border: var(--ms-yellow); --btn-wipe: var(--ms-white); --btn-fg-hover: var(--ms-ink); }
-[data-palette="full"] .ms-section--yellow .ms-logo__mark { background: var(--ms-yellow); color: var(--ms-ink); outline-color: var(--ms-yellow); }
+[data-palette="full"] .ms-section--yellow .ms-logo img { content: url("../brand/svg/logo-horizontal-on-dark.svg"); }
 
 /* Buttons: a yellow button would vanish on yellow, so primary goes ink */
 [data-palette="full"] .ms-btn { --btn-bg: var(--ms-ink); --btn-fg: var(--ms-yellow); --btn-wipe: var(--ms-white); --btn-fg-hover: var(--ms-ink); }
@@ -37,7 +37,6 @@
 /* White splashes */
 [data-palette="full"] .ms-stamp { background: var(--ms-white); color: var(--ms-ink); }
 [data-palette="full"] .ms-stamp--ink { background: var(--ms-ink); color: var(--ms-white); }
-[data-palette="full"] .ms-logo__mark { background: var(--ms-white); }
 [data-palette="full"] .ms-ticker { background: var(--ms-white); }
 [data-palette="full"] .ms-nav__links a::after { background: var(--ms-white); }
 [data-palette="full"] .ms-link { text-decoration-color: var(--ms-white); }

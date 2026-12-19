@@ -44,11 +44,7 @@ html, body { overflow-x: clip; }
 .lp-check { position: relative; }
 .lp-check .ms-field__error { margin-top: var(--ms-space-2); }
 .lp-check__step2 { grid-template-columns: 1fr auto; }
-.lp-check__step2[hidden], .lp-check__done[hidden], .lp-check__step1[hidden], .lp-check [data-error][hidden] { display: none; }
-.lp-check__done { border: var(--ms-rule-heavy) solid var(--ms-ink); background: var(--ms-yellow); color: var(--ms-ink); padding: var(--ms-space-5); display: grid; gap: var(--ms-space-2); }
-.lp-check__done .ms-title { font-size: clamp(1.5rem, 2.6vw, 2.125rem); }
-.lp-check__done p { margin: 0; max-width: 60ch; }
-.lp-check__back { justify-self: start; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.lp-check__step2[hidden], .lp-check__step1[hidden], .lp-check [data-error][hidden] { display: none; }
 @media (max-width: 760px) { .lp-check__step2 { grid-template-columns: 1fr; } }
 
 /* ---- Section heads --------------------------------------------------- */
@@ -121,8 +117,11 @@ html, body { overflow-x: clip; }
 
 /* ---- Close ----------------------------------------------------------- */
 .lp-close__title { font-size: clamp(3.75rem, 11vw, 11rem); margin-bottom: var(--ms-space-6); }
-.lp-close .lp-check__done { background: var(--ms-white); }
 .lp-close .ms-checkbar .ms-btn { --btn-border: var(--ms-ink); }
+
+/* ---- Confirmation page ----------------------------------------------- */
+.lp-sent__title { font-size: clamp(3.75rem, 11vw, 11rem); margin-bottom: var(--ms-space-6); }
+.lp-sent__lede { max-width: 44ch; overflow-wrap: anywhere; }
 
 /* ---- Footer ---------------------------------------------------------- */
 .lp-foot { padding-block: var(--ms-space-7) var(--ms-space-6); }

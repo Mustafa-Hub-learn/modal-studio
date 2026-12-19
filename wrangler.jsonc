@@ -1,0 +1,11 @@
+{
+  // Cloudflare Worker serving the built site. Cloudflare builds it from GitHub on every push to main:
+  // build command "sh build.sh", deploy command "npx wrangler deploy".
+  "name": "modal-studio",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./dist",
+    // Same as the old Pages project: unknown paths show the landing page.
+    "not_found_handling": "single-page-application"
+  }
+}

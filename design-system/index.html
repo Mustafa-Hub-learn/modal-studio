@@ -6,6 +6,7 @@
 <title>Modal Studio Design System</title>
 <meta name="claude:search" content="A brand design system specimen for Modal Studio, a marketing and digital studio. It shows the logo lockup, colour palette, Anton and Hanken Grotesk type scale, buttons, form fields, a health-check scorecard, service rows and motion demos. Poster style: white paper, flat-pack yellow and black ink with giant condensed capitals, plus an all-yellow version, like a style guide or brand book.">
 
+<link rel="icon" href="../brand/favicon/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -53,9 +54,8 @@
   .sp-logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: var(--ms-rule-heavy) solid var(--ms-ink); }
   .sp-logos > div { min-height: 260px; display: grid; place-items: center; padding: var(--ms-space-6); border-right: var(--ms-rule-heavy) solid var(--ms-ink); }
   .sp-logos > div:last-child { border-right: 0; }
-  .sp-logos .ms-logo { font-size: clamp(2rem, 3.6vw, 3.25rem); }
+  .sp-logos .ms-logo img { height: clamp(4rem, 6vw, 6rem); }
   .sp-mono { display: flex; gap: var(--ms-space-5); align-items: end; margin-top: var(--ms-space-6); }
-  .sp-mono .ms-logo__mark { font: 400 1rem/1 var(--ms-font-display); }
   .sp-motion { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: var(--ms-rule-heavy) solid currentColor; }
   .sp-motion > div { padding: var(--ms-space-6) 0; border-bottom: var(--ms-rule-light) solid currentColor; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--ms-space-4); align-items: start; }
   .sp-motion > div:nth-child(odd) { padding-right: var(--ms-space-6); border-right: var(--ms-rule-light) solid currentColor; }
@@ -123,7 +123,7 @@
 
 <header class="ms-wrap">
   <nav class="ms-nav" aria-label="Design system">
-    <a class="ms-logo" href="#main"><span class="ms-logo__mark" aria-hidden="true">M</span>Modal Studio</a>
+    <a class="ms-logo" href="#main"><img src="../brand/svg/logo-horizontal.svg" alt="Modal Studio" width="2379" height="786"></a>
     <ul class="ms-nav__links">
       <li><a href="#colour">Colour</a></li>
       <li><a href="#type">Type</a></li>
@@ -162,18 +162,18 @@
   <section class="ms-section ms-wrap" aria-labelledby="logo-title">
     <div class="sp-head">
       <h2 class="ms-display" id="logo-title">The <span class="ms-hit">mark</span></h2>
-      <p class="ms-body">A yellow block framed in ink holds the M, then the name in Anton caps. On a yellow ground the block flips to ink with a yellow M. Placeholder lockup until a commissioned logo exists.</p>
+      <p class="ms-body">A rounded ink frame holds the M on a yellow panel, with the name beside or below it. On ink the frame drops away and the panel carries the mark. Always use the files in <code>brand/</code>; never retype the name.</p>
     </div>
     <div class="sp-logos">
-      <div><span class="ms-logo"><span class="ms-logo__mark" aria-hidden="true">M</span>Modal Studio</span></div>
-      <div class="ms-section--ink"><span class="ms-logo"><span class="ms-logo__mark" aria-hidden="true">M</span>Modal Studio</span></div>
-      <div class="ms-section--yellow"><span class="ms-logo"><span class="ms-logo__mark" aria-hidden="true">M</span>Modal Studio</span></div>
+      <div><span class="ms-logo"><img src="../brand/svg/logo-horizontal.svg" alt="Modal Studio" width="2379" height="786"></span></div>
+      <div class="ms-section--ink"><span class="ms-logo"><img src="../brand/svg/logo-horizontal-on-dark.svg" alt="Modal Studio" width="2379" height="786"></span></div>
+      <div class="ms-section--yellow"><span class="ms-logo"><img src="../brand/svg/logo-horizontal.svg" alt="Modal Studio" width="2379" height="786"></span></div>
     </div>
     <div class="sp-mono" aria-label="Monogram sizes">
-      <span class="ms-logo__mark" style="width:96px;height:96px;font-size:72px" aria-hidden="true">M</span>
-      <span class="ms-logo__mark" style="width:48px;height:48px;font-size:36px" aria-hidden="true">M</span>
-      <span class="ms-logo__mark" style="width:24px;height:24px;font-size:18px" aria-hidden="true">M</span>
-      <span class="ms-small">Monogram: 96 / 48 / 24 px. Favicon and social avatar.</span>
+      <img src="../brand/svg/icon.svg" alt="" width="96" height="96">
+      <img src="../brand/svg/icon.svg" alt="" width="48" height="48">
+      <img src="../brand/svg/icon.svg" alt="" width="24" height="24">
+      <span class="ms-small">Icon: 96 / 48 / 24 px. Favicon and social avatar.</span>
     </div>
   </section>
 
@@ -464,7 +464,7 @@
 
 <footer class="ms-section--ink">
   <div class="ms-wrap sp-foot">
-    <span class="ms-logo" style="font-size:1.5rem;color:var(--ms-white)"><span class="ms-logo__mark" aria-hidden="true">M</span>Modal Studio</span>
+    <span class="ms-logo"><img src="../brand/svg/logo-horizontal-on-dark.svg" alt="Modal Studio" width="2379" height="786"></span>
     <span>Design system v2 · Melbourne · Sister studio to Irithal</span>
   </div>
 </footer>

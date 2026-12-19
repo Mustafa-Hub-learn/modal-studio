@@ -54,7 +54,6 @@
     var step1 = form.querySelector('[data-step="1"]');
     var step2 = form.querySelector('[data-step="2"]');
     var err = form.querySelector('[data-error]');
-    var done = form.querySelector('[data-done]');
     var f = form.elements;
 
     function showError(msg, fields) {
@@ -119,23 +118,37 @@
       }).then(function (data) {
         /* FormSubmit answers 200 even when it did not deliver (e.g. form not activated). */
         if (!data || String(data.success) !== 'true') throw new Error(data && data.message || 'Not delivered');
-        step2.hidden = true;
-        form.querySelector('[data-done-text]').textContent =
-          'We\u2019ll check ' + payload.business + ' in ' + payload.suburb +
-          ' across every channel and send your one-page results to ' + c + '.';
-        done.hidden = false; done.focus();
+        /* Keep the details in this tab only: never in the URL, where ad and analytics tools would see them. */
+        try {
+          sessionStorage.setItem('ms-check', JSON.stringify({ business: payload.business, suburb: payload.suburb, contact: c }));
+        } catch (e) { /* storage blocked: the page falls back to general wording */ }
+        location.assign('confirmation'); /* button stays busy, so it can't be sent twice */
       }).catch(function () {
         showError('That didn\u2019t send. Try again, or email us at ' + INBOX + '.', [f.contact]);
-      }).then(function () {
         btn.removeAttribute('aria-busy'); btn.disabled = false;
       });
     });
 
-    form.querySelector('[data-reset]').addEventListener('click', function () {
+    /* Coming back from the confirmation page with the Back button: start fresh. */
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      var btn = step2.querySelector('button');
+      btn.removeAttribute('aria-busy'); btn.disabled = false;
       form.reset(); clearError(); updateName(form);
-      done.hidden = true; step2.hidden = true; step1.hidden = false; f.business.focus();
+      step2.hidden = true; step1.hidden = false;
     });
   });
+
+  /* ---- Confirmation page: repeat back what was sent ---- */
+  var confirmEl = document.querySelector('[data-confirm]');
+  if (confirmEl) {
+    var sent = null;
+    try { sent = JSON.parse(sessionStorage.getItem('ms-check')); } catch (e) { /* keep the general wording */ }
+    if (sent && sent.business && sent.suburb && sent.contact) {
+      confirmEl.textContent = 'We\u2019ll check ' + sent.business + ' in ' + sent.suburb +
+        ' across every channel and send your one-page scorecard to ' + sent.contact + '.';
+    }
+  }
 
   /* ---- Links to the check land in the first field ---- */
   document.querySelectorAll('[data-focus-check]').forEach(function (a) {

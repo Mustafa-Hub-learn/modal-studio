@@ -6,13 +6,14 @@ Design system and landing page for **Modal Studio**, a Melbourne marketing and d
 - [DESIGN.md](DESIGN.md): the full design system (tokens and rules)
 - [PRODUCT.md](PRODUCT.md): audience, services, constraints
 - [design-system/](design-system/): `tokens.css`, `components.css`, `palettes.css` (Full Yellow) and a live specimen (`index.html`)
-- [landing/](landing/): the landing page (Yellow on White)
+- [brand/](brand/): logo files (SVG, PNG, favicons, social images). Rebuild with `node brand/build-logos.mjs`
+- [landing/](landing/): the landing page (Yellow on White) and `confirmation.html`, served at `/confirmation` after the form is sent
 
 ## Live site
 
-https://modal-studio.pages.dev (Cloudflare Pages, project `modal-studio`). Design system specimen: https://modal-studio.pages.dev/design-system/
+https://modalstudio.com.au (Cloudflare Worker `modal-studio`, built from this repo). Design system specimen: https://modalstudio.com.au/design-system/
 
-Deploy: `sh build.sh` then `npx wrangler pages deploy dist --project-name modal-studio --branch main`.
+Deploy: push to `main`. Cloudflare Workers Builds runs `sh build.sh` then `npx wrangler deploy` (see `wrangler.jsonc`).
 
 ## Private previews (Claude artifacts)
 
@@ -29,4 +30,4 @@ python -m http.server 8000
 
 Then open http://localhost:8000/landing/ and http://localhost:8000/design-system/.
 
-The health-check form is not connected to a backend yet (see `landing/landing.js`).
+The health-check form emails modalstudioau@gmail.com through FormSubmit, then sends people to `/confirmation` (see `landing/landing.js`).

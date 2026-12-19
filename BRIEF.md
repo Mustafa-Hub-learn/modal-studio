@@ -57,7 +57,7 @@ Modal looks like a poster pasted on a Melbourne shopfront. Every small-business 
 
 **Two versions**
 - **Yellow on White** (default): the main site and anything with long reading.
-- **Full Yellow** (`data-palette="full"`): campaigns, launches and social. The ground goes yellow, and white becomes the splash: headline hits in ink-outlined white, plus white stamps, ticker and logo block.
+- **Full Yellow** (`data-palette="full"`): campaigns, launches and social. The ground goes yellow, and white becomes the splash: headline hits in ink-outlined white, plus white stamps and ticker.
 
 ## 7. Type
 
@@ -76,7 +76,7 @@ These ship in `design-system/components.css` as `.ms-*` classes:
 - Channel rows
 - Ticker
 - Navigation
-- Logo lockup: a placeholder until a real logo is commissioned
+- Logo: final, files in `brand/` (see DESIGN.md)
 
 ## 9. Motion
 
@@ -105,7 +105,6 @@ The form is two steps (business + suburb, then email or mobile). **It is not yet
 
 ## 11. Open items
 
-- Commission a real logo (the lockup is a placeholder).
 - Shoot or source real photos of owners in their shopfronts for the hero and the Who section.
 - Connect the health-check form to an inbox or CRM.
 - Self-host the Anton and Hanken Grotesk fonts.

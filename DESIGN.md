@@ -133,7 +133,7 @@ The system is flat and printed. There are no shadows, gradients, glass or rounde
 
 The brand must never read as an AI or tech company; that is the sister brand Irithal's territory. AI appears only as one channel among six ("AI answers").
 
-**Two versions, one system.** *Yellow on White* (default) is the everyday version: white ground, yellow arrives as blocks. *Full Yellow* (`<html data-palette="full">`, from `palettes.css`) floods the whole page yellow and flips the splash to white: headline hits become ink-outlined white, stamps, ticker and logo block go white, primary buttons go ink, and the closing section goes ink. Use Full Yellow for campaign pages, launches and social; Yellow on White for the main site and anything with long reading.
+**Two versions, one system.** *Yellow on White* (default) is the everyday version: white ground, yellow arrives as blocks. *Full Yellow* (`<html data-palette="full">`, from `palettes.css`) floods the whole page yellow and flips the splash to white: headline hits become ink-outlined white, stamps and ticker go white, primary buttons go ink, and the closing section goes ink. Use Full Yellow for campaign pages, launches and social; Yellow on White for the main site and anything with long reading.
 
 **Key Characteristics:**
 - Stacked Anton caps headlines with exactly one line as the hit (ink on a yellow slab; ink-outlined white in Full Yellow)
@@ -229,8 +229,8 @@ The health-check form welded into one bar: business name, suburb, and the submit
 ### Navigation
 Logo lockup left, links centre/right in Hanken 600, small primary button far right. Hover and current page draw a yellow bar with an ink edge from left to right (white in Full Yellow). Links collapse to a menu button under 860px; the button stays visible.
 
-### Logo lockup (placeholder)
-A yellow square framed in 3px ink holding an ink Anton "M", followed by "MODAL STUDIO" in Anton caps. On a yellow section the square flips to ink with a yellow M; in Full Yellow it goes white. Monogram alone for favicons and avatars. This is a placeholder until a commissioned logo exists.
+### Logo
+Final logo (from Cris, 17 Dec 2026): an ink M on a yellow panel inside a rounded ink frame, with MODAL over a letterspaced STUDIO. Files live in `brand/` and come from `brand/build-logos.mjs`; use them as they are and never retype the name in a font. Horizontal lockup for the header and footer, stacked for print and anywhere tall, icon alone for favicons and avatars. On ink use the `-on-dark` files: the frame drops away, the panel fills the space and the name goes white. The colour version works on white and on yellow. The frame's rounded corners belong to the logo only; everything else stays square.
 
 ### Stamp
 Anton caps in a yellow block with an ink frame, rotated −4°. Variants: ink, white, flat (unrotated). White by default in Full Yellow. One per viewport. Enters by dropping from 135% scale with one overshoot.
