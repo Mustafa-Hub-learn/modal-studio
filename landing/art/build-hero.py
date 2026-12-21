@@ -3,11 +3,9 @@
 Run: python landing/art/build-hero.py   (needs pillow and numpy)
 
 The source is drawn on a 4px grid in three colours, so everything here works at
-native size (720 cells wide) and is scaled up 4x at the end. The street and tram
-are cut from the source. The glow is redrawn on the same grid, and the M is redrawn
-as a vector from the logo paths in img/favicon.svg.
+native size (720 cells wide) and is scaled up 4x at the end. The street, tram and M
+are cut from the source. The glow is redrawn on the same grid.
 """
-import re
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
@@ -19,7 +17,7 @@ DROP = 78                  # rows of sky removed from the top
 H = SRC_H - DROP
 INK, BLUE, WHITE = (18, 19, 23), (39, 97, 233), (255, 255, 255)
 CLOUD = (32, 68, 156)      # the glow: well below the brand blue, so the M stands clear of it
-M_TOP, M_H = 44, 96        # the M, in cells
+M_TOP, M_H = 39, 110       # the M, in cells
 
 src = np.array(Image.open(HERE / 'hero-source.png').convert('RGB').resize((W, SRC_H), Image.NEAREST))
 yy, xx = np.mgrid[0:SRC_H, 0:W]
@@ -79,15 +77,40 @@ tram[294:301, 152:268] = True                    # shadow and rail
 save(src[DROP:], tram[DROP:], 'tram.png')
 
 # ---- The M ------------------------------------------------------------------
-# Vector, so it stays crisp against the pixel street. Same shapes and colours as
-# img/logo.svg, with nothing added.
-svg = (HERE.parent / 'img' / 'favicon.svg').read_text(encoding='utf-8')
-blue, white_ = re.findall(r' d="([^"]+)"', svg)
-scale = M_H / 235.5
-(OUT / 'mark.svg').write_text(
-    f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
-    f'<g transform="translate({W / 2 - 273.5 * scale / 2:.2f} {M_TOP}) scale({scale:.4f})" fill-rule="evenodd">'
-    f'<path fill="#2761E9" d="{blue}"/><path fill="#FFFFFF" d="{white_}"/></g></svg>', encoding='utf-8')
+# Cut from the source, then resized on the same grid so its dots match the street's.
+# Solid blue is told apart from the dithered sky by looking for full 2x2 blocks.
+def grow(m, n=1):
+    for _ in range(n):
+        p = np.pad(m, 1)
+        m = p[1:-1, 1:-1] | p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]
+    return m
+
+
+box = src[70:221, 272:444]
+m_white = (box == WHITE).all(-1)
+full = m_white | (box == BLUE).all(-1)
+blocks2 = full[:-1, :-1] & full[1:, :-1] & full[:-1, 1:] & full[1:, 1:]
+solid = np.zeros_like(full)
+for dy in (0, 1):
+    for dx in (0, 1):
+        solid[dy:dy + blocks2.shape[0], dx:dx + blocks2.shape[1]] |= blocks2
+start = np.zeros_like(solid); start[60, 8] = start[75, 150] = True      # keep only what joins on to the M
+while True:
+    more = grow(start) & (solid | m_white)
+    if (more == start).all():
+        break
+    start = more
+m_blue = start & ~m_white
+m_blue &= grow(~grow(~m_blue, 3), 4)                                    # drop the sky dots clinging to the white
+both = m_blue | m_white
+seam = ~both & ~grow(~grow(both, 2), 2) & grow(m_white, 3) & grow(m_blue, 3)   # the thin dark lines where links cross
+size = (round(box.shape[1] * M_H / box.shape[0]), M_H)
+share = lambda m: np.array(Image.fromarray(m.astype('float32')).resize(size, Image.BOX))
+parts = np.stack([1 - share(both | seam), share(seam) * 1.3, share(m_blue), share(m_white)]).argmax(0)
+mark = np.zeros((H, W), int)
+left = (W - size[0]) // 2
+mark[M_TOP:M_TOP + M_H, left:left + size[0]] = parts
+save(np.array([INK, INK, BLUE, WHITE], 'uint8')[mark], mark > 0, 'mark.png')
 
 # ---- Glow and stars ---------------------------------------------------------
 bayer = np.array([[0]])

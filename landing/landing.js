@@ -170,7 +170,7 @@
     var DOT = 0x9C4420; /* #20449C, stored as BGR */
     var dist = new Float32Array(W * ROWS);
     var i, x, y;
-    for (y = 0; y < ROWS; y++) for (x = 0; x < W; x++) dist[y * W + x] = Math.hypot((x - 360) / 305, (y - 96.8) / 125);
+    for (y = 0; y < ROWS; y++) for (x = 0; x < W; x++) dist[y * W + x] = Math.hypot((x - 360) / 305, (y - 99.5) / 125);
 
     var draw = function (s) {
       var breath = Math.sin(s * Math.PI * 2 / 14); /* one breath every 14 seconds */
