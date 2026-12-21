@@ -106,39 +106,10 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .hero__lede { max-width: 41rem; }
 .hero__check { width: 100%; display: flex; justify-content: center; }
 .hero__note { margin-top: -0.625rem; padding: 0.25rem 1rem; background: var(--ink); color: var(--soft); font-size: 1rem; }
-
-/* The street scene: six same-size layers from art/build-hero.py, stacked. 720 x 270 cells. */
-.scene { display: grid; width: 100%; margin-top: max(-5.25rem, -5vw); }
-.scene > * { grid-area: 1 / 1; min-width: 0; width: 100%; }
-.scene img, .scene canvas { display: block; width: 100%; }
-.scene canvas { height: auto; image-rendering: pixelated; }
-.scene__street, .scene__lights { z-index: 1; } /* the M sets behind these */
-.scene__tram { z-index: 2; }
-
-/* Plays once on its own clock, about four seconds, then only the cloud keeps moving. Everything moves in whole steps so it stays pixel art. */
-.scene.is-waiting .scene__mark { opacity: 0.12; }
-.scene.is-waiting :is(.scene__glow, .scene__lights, .scene__tram) { visibility: hidden; }
-@media (prefers-reduced-motion: no-preference) {
-  .is-playing .scene__mark { animation: neon 700ms 150ms steps(1) backwards; }
-  .is-playing .scene__glow { animation: glow 900ms 700ms steps(12) backwards; }
-  .is-playing .scene__lights { animation: lights 1200ms 900ms steps(18) backwards; }
-  .is-playing .scene__tram { animation: tram 2900ms 1200ms backwards; }
-}
-@keyframes neon { 0% { opacity: 0.12; } 20% { opacity: 0.8; } 38% { opacity: 0.12; } 70% { opacity: 1; } 100% { opacity: 1; } }
-@keyframes glow { from { clip-path: circle(0% at 50% 36%); } to { clip-path: circle(76% at 50% 36%); } }
-@keyframes lights { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-/* 1% = 7.2 cells. The hops shorten from 9 cells to 1 as the tram brakes. */
-@keyframes tram {
-  0% { transform: translateX(-38.75%); animation-timing-function: steps(20); }
-  45% { transform: translateX(-13.75%); animation-timing-function: steps(11); }
-  70% { transform: translateX(-4.5833%); animation-timing-function: steps(8); }
-  88% { transform: translateX(-1.25%); animation-timing-function: steps(9); }
-  100% { transform: translateX(0); }
-}
+.hero__art { width: 100%; margin-top: max(-5.25rem, -5vw); }
 @media (max-width: 760px) {
   .hero__title { flex-direction: column; align-items: center; font-size: 23vw; }
-  .scene { width: 260%; margin: 0 0 0 -80%; }
-  .scene__tram { translate: 12.5%; } /* stops further along the street, where a phone can see it */
+  .hero__art { width: 200%; max-width: none; margin: -1.25rem 0 0 -50%; }
 }
 
 /* ---- Health-check form (two steps, see landing.js) ------------------- */
@@ -258,8 +229,8 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .foot__mail:hover { text-decoration: underline; }
 
 /* ---- Scroll: coming into focus --------------------------------------- */
-/* Only the section headings and the three pictures follow the scrollbar, and only slightly. The hero runs
-   on its own clock, and lists settle in once as they arrive (landing.js). Reduced motion: all still. */
+/* Only the section headings and the three pictures follow the scrollbar, and only slightly. The hero
+   stays still, and lists settle in once as they arrive (landing.js). Reduced motion: all still. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .head > .h-xl, .about__text > .h-xl, .close__title { animation: focus-up linear backwards; animation-timeline: view(); animation-range: entry 0% cover 24%; }

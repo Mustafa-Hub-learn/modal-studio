@@ -158,56 +158,6 @@
     limit[cell] = (order + 0.5) / 64;
   }
 
-  /* ---- The hero cloud breathes: the same dithered glow as glow.png, swelling very slightly ---- */
-  var glow = document.querySelector('.scene__glow');
-  var canvas = document.createElement('canvas');
-  var ctx = glow && !calm && 'IntersectionObserver' in window && canvas.getContext('2d');
-  if (ctx) (function () {
-    var W = 720, H = 270, ROWS = 156; /* below ROWS the street covers it */
-    canvas.width = W; canvas.height = H; canvas.className = 'scene__glow';
-    var frame = ctx.createImageData(W, ROWS);
-    var px = new Uint32Array(frame.data.buffer);
-    var DOT = 0x9C4420; /* #20449C, stored as BGR */
-    var dist = new Float32Array(W * ROWS);
-    var i, x, y;
-    for (y = 0; y < ROWS; y++) for (x = 0; x < W; x++) dist[y * W + x] = Math.hypot((x - 360) / 305, (y - 99.5) / 125);
-
-    var draw = function (s) {
-      var breath = Math.sin(s * Math.PI * 2 / 14); /* one breath every 14 seconds */
-      var reach = 1 / (1 + 0.045 * breath), peak = 0.6 + 0.03 * breath;
-      for (y = 0, i = 0; y < ROWS; y++) {
-        var row = (y & 7) << 3;
-        for (x = 0; x < W; x++, i++) {
-          var near = 1 - dist[i] * reach;
-          /* Dots fade in and out over a narrow band instead of switching, so the cloud never flickers. */
-          var lit = near > 0 ? (peak * near * (0.45 + 0.55 * near) - limit[row | (x & 7)]) * 25 + 0.5 : 0;
-          px[i] = lit <= 0 ? 0 : (lit >= 1 ? 255 : lit * 255) << 24 | DOT;
-        }
-      }
-      ctx.putImageData(frame, 0, 0);
-    };
-    draw(0);
-    glow.replaceWith(canvas);
-
-    /* 12 frames a second suits pixel art and costs little. Rests off screen, in a hidden tab, and while someone fills in the form. */
-    var clock = 0, last = 0, onScreen = false, timer = 0;
-    var hero = document.querySelector('.hero');
-    var tick = function () {
-      var now = performance.now();
-      clock += Math.min(now - last, 200) / 1000; last = now;
-      draw(clock);
-    };
-    var update = function () {
-      var run = onScreen && !document.hidden && !hero.querySelector('input:focus');
-      if (run && !timer) { last = performance.now(); timer = setInterval(tick, 1000 / 12); }
-      if (!run && timer) { clearInterval(timer); timer = 0; }
-    };
-    new IntersectionObserver(function (e) { onScreen = e[e.length - 1].isIntersecting; update(); }).observe(canvas);
-    document.addEventListener('visibilitychange', update);
-    hero.addEventListener('focusin', update);
-    hero.addEventListener('focusout', function () { setTimeout(update); });
-  })();
-
   /* ---- Lists settle in once, as they arrive ---- */
   if (!calm && 'IntersectionObserver' in window) {
     var settle = '.services li, .score, .steps li, .wins li, .plan li, .about__who';
