@@ -7,7 +7,7 @@ Design system and landing page for **Modal Studio**, a Melbourne marketing and d
 - [PRODUCT.md](PRODUCT.md): audience, services, constraints
 - [design-system/](design-system/): `tokens.css`, `components.css`, `palettes.css` (Full Yellow) and a live specimen (`index.html`)
 - [brand/](brand/): logo files (SVG, PNG, favicons, social images). Rebuild with `node brand/build-logos.mjs`
-- [landing/](landing/): the landing page and `confirmation.html`, served at `/confirmation` after the form is sent. The hero artwork layers in `landing/img/hero/` are built by `python landing/art/build-hero.py`.
+- [landing/](landing/): the landing page and `confirmation.html`, served at `/confirmation` after the form is sent. The hero artwork is one still image, `landing/img/hero.png`.
 
 ## Blue redesign (December 2026)
 

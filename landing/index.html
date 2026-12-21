@@ -69,33 +69,7 @@
       </div>
       <p class="hero__note">Free, no obligation. We only use your details to send your check.</p>
     </div>
-    <div class="scene" role="img" aria-label="The Modal Studio M glowing over a Melbourne shopping strip at night, with a tram stopped outside lit shopfronts">
-      <img class="scene__stars" src="img/hero/stars.png" alt="" width="2880" height="1080">
-      <img class="scene__glow" src="img/hero/glow.png" alt="" width="2880" height="1080">
-      <img class="scene__mark" src="img/hero/mark.png" alt="" width="2880" height="1080" fetchpriority="high">
-      <img class="scene__street" src="img/hero/street.png" alt="" width="2880" height="1080" fetchpriority="high">
-      <img class="scene__lights" src="img/hero/lights.png" alt="" width="2880" height="1080">
-      <img class="scene__tram" src="img/hero/tram.png" alt="" width="2880" height="1080">
-    </div>
-    <script>
-      /* The scene is finished by default. This holds it dark until the layers have loaded and it is on screen, then plays it once. */
-      (function (scene) {
-        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        scene.classList.add('is-waiting');
-        var watch = function () {
-          if (!scene) return;
-          var el = scene; scene = null;
-          var io = new IntersectionObserver(function (entries) {
-            if (!entries.some(function (e) { return e.isIntersecting; })) return;
-            io.disconnect();
-            el.classList.replace('is-waiting', 'is-playing');
-          }, { rootMargin: '0px 0px -30% 0px' });
-          io.observe(el);
-        };
-        Promise.all(Array.prototype.map.call(scene.querySelectorAll('img'), function (img) { return img.decode(); })).then(watch, watch);
-        setTimeout(watch, 3000);
-      })(document.querySelector('.scene'));
-    </script>
+    <img class="hero__art" src="img/hero.png" alt="The Modal Studio M over a Melbourne shopping strip at night, with a tram passing lit shopfronts" width="2880" height="1392" fetchpriority="high">
   </section>
 
   <section class="jobs" id="path" aria-labelledby="path-title">
