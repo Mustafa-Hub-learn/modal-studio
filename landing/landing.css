@@ -62,10 +62,16 @@ a { color: inherit; text-underline-offset: 0.2em; }
   transition: background-position 320ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .btn--lg { --size: 2.5rem; min-height: 3.5rem; padding: 0 0.625rem 0 1.5rem; font-size: 1.125rem; }
-.top .btn { --face: transparent; --label: var(--white); --tile: transparent; box-shadow: inset 0 0 0 2px var(--line); } /* one main button per screen: the form leads */
 @media (hover: hover) and (pointer: fine) { .btn:hover::after, .check__btn:hover::after { background-position-x: var(--size); } }
 .btn:active, .check__btn:active { transform: scale(0.97); }
 @media (prefers-reduced-motion: reduce) { .btn, .check__btn, .btn::after, .check__btn::after { transition: none; } }
+/* Header and hero: plain solid blue, no arrow and no movement. */
+.top .btn, .hero .check__btn { --face: var(--blue); --label: var(--white); justify-content: center; transition: none; }
+.top .btn { padding-inline: 1rem; }
+.hero .check__btn { padding-inline: 1.5rem; }
+.top .btn::after, .hero .check__btn::after { content: none; }
+.top .btn:hover, .hero .check__btn:hover { --face: var(--white); --label: var(--ink); }
+.top .btn:active, .hero .check__btn:active { transform: none; }
 
 /* Phones: the free check stays in thumb reach whenever neither form is on screen (landing.js). */
 .stick { display: none; }
@@ -124,11 +130,15 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .check__field:has([aria-invalid="true"]) { outline: 3px solid currentColor; outline-offset: -3px; }
 .check__btn { --size: 2.5rem; flex: 1 0 12.5rem; min-height: 3.75rem; padding: 0 0.625rem 0 1.5rem; border-radius: 0; font-size: 1.125rem; }
 .check__btn:focus-visible { outline: 3px solid var(--blue); outline-offset: -6px; }
+.hero .check__btn:focus-visible { outline-color: var(--white); }
 .check--light .check__btn:focus-visible { outline-color: var(--white); }
+.hero .check__btn:hover:focus-visible { outline-color: var(--blue); }
 /* While it sends, the arrows keep rolling. */
 .check__btn[aria-busy="true"] { cursor: progress; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) { .check__btn[aria-busy="true"]::after { animation: roll 700ms linear infinite; } }
 @media (prefers-reduced-motion: reduce) { .check__btn[aria-busy="true"] { opacity: 0.7; } }
+.hero .check__btn[aria-busy="true"] { opacity: 0.7; }
+.hero .check__btn[aria-busy="true"]::after { content: "…"; width: auto; height: auto; background: none; animation: none; }
 @keyframes roll { to { background-position-x: var(--size); } }
 .check__error { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; padding: 0.5rem 0.875rem; background: var(--white); color: var(--ink); font-size: 1rem; font-weight: 600; border-radius: 2px; }
 .check__error svg { flex: none; width: 1.2em; height: 1.2em; }
