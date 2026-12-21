@@ -7,7 +7,13 @@ Design system and landing page for **Modal Studio**, a Melbourne marketing and d
 - [PRODUCT.md](PRODUCT.md): audience, services, constraints
 - [design-system/](design-system/): `tokens.css`, `components.css`, `palettes.css` (Full Yellow) and a live specimen (`index.html`)
 - [brand/](brand/): logo files (SVG, PNG, favicons, social images). Rebuild with `node brand/build-logos.mjs`
-- [landing/](landing/): the landing page (Yellow on White) and `confirmation.html`, served at `/confirmation` after the form is sent
+- [landing/](landing/): the landing page and `confirmation.html`, served at `/confirmation` after the form is sent
+
+## Blue redesign (December 2026)
+
+The landing and confirmation pages now use the blue, white and near-black logo. Everything they need is in `landing/`: `landing.css` (colours and type at the top of the file) and `landing/img/` (logo, icons, share image and artwork).
+
+BRIEF.md, DESIGN.md, `design-system/` and `brand/` still describe the yellow version and have not been changed. Follow `landing/landing.css` for the landing pages until those are updated.
 
 ## Live site
 

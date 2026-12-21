@@ -1,95 +1,69 @@
 <!DOCTYPE html>
-<html lang="en-AU" class="no-js">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You’re on the list · Modal Studio</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Your free health check request has been received.">
-<meta name="theme-color" content="#FFD21F">
-<link rel="icon" href="../brand/favicon/favicon.ico" sizes="32x32">
-<link rel="icon" href="../brand/favicon/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../brand/favicon/apple-touch-icon.png">
+<meta name="theme-color" content="#121317">
+<link rel="icon" href="img/favicon.ico" sizes="32x32">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../design-system/tokens.css">
-<link rel="stylesheet" href="../design-system/components.css">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;300;400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="landing.css">
-<script>document.documentElement.classList.replace('no-js', 'js')</script>
-<style>.lp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }</style>
 </head>
 <body>
-<a class="ms-skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="square"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
-  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3z" fill="currentColor"/><path d="M12 10v5M12 17.2v.6" stroke="#F28C00" stroke-width="2.4" stroke-linecap="square"/></symbol>
-  <symbol id="i-alert-ink" viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/><path d="M12 10v4.5M12 17v.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
-</svg>
-
-<header class="lp-header">
-  <nav class="ms-nav ms-wrap" aria-label="Main">
-    <a class="ms-logo" href="./" aria-label="Modal Studio home"><img src="../brand/svg/logo-horizontal.svg" alt="" width="2379" height="786"></a>
-    <ul class="ms-nav__links">
-      <li><a href="./#path">What we do</a></li>
-      <li><a href="./#channels">Services</a></li>
-      <li><a href="./#how">The free check</a></li>
-      <li><a href="./#us">Who we are</a></li>
-    </ul>
-    <a class="ms-btn ms-btn--sm" href="./">Back to home</a>
+<header class="top">
+  <nav class="top__links" aria-label="Main">
+    <a href="./#path">What we do</a>
+    <a href="./#channels">Services</a>
+    <a href="./#how">The free check</a>
+    <a href="./#us">Who we are</a>
   </nav>
+  <a class="top__logo" href="./"><img src="img/logo.svg" alt="Modal Studio home" width="969" height="240"></a>
+  <div class="top__cta"><a class="btn" href="./">Back to home</a></div>
 </header>
 
 <main id="main">
 
   <!-- Shown after a health-check form is sent. landing.js fills in the details when it has them. -->
-  <section class="ms-section ms-section--yellow lp-sent" aria-labelledby="sent-title">
-    <div class="ms-wrap">
-      <h1 class="ms-mega ms-reveal-lines lp-sent__title" id="sent-title" data-reveal>
-        <span><span style="--i:0">Got it.</span></span>
-        <span><span style="--i:1">You’re on</span></span>
-        <span><span class="ms-hit" style="--i:2">the list.</span></span>
-      </h1>
-      <p class="ms-lede lp-sent__lede" data-confirm>We’ll check your business across every channel and send you a one-page scorecard.</p>
+  <section class="sent" aria-labelledby="sent-title">
+    <div class="wrap sent__row">
+      <div class="sent__text">
+        <h1 class="h-xl" id="sent-title">Got it. You’re on the list.</h1>
+        <p class="lede" data-confirm>We’ll check your business across every channel and send you a one-page scorecard.</p>
+      </div>
+      <img src="img/kept.png" alt="A counter bell ringing" width="960" height="1200">
     </div>
   </section>
 
-  <section class="ms-section ms-wrap" aria-labelledby="next-title">
-    <div class="lp-head">
-      <h2 class="ms-display" id="next-title">What happens <span class="ms-hit">next</span></h2>
-      <p class="ms-body">Nothing else to do for now. Spotted a mistake in your details, or want to add something? Email <a class="ms-link" href="mailto:modalstudioau@gmail.com">modalstudioau@gmail.com</a>.</p>
+  <section class="section section--white" aria-labelledby="next-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h-xl" id="next-title">What happens next</h2>
+        <p class="lede">Nothing else to do for now. Spotted a mistake in your details, or want to add something? Email <a href="mailto:modalstudioau@gmail.com">modalstudioau@gmail.com</a>.</p>
+      </div>
+      <ol class="plan">
+        <li><h3 class="h-md">1. We check</h3><p>Your website, Google profile, search, socials, AI answers, and whether your details match everywhere.</p></li>
+        <li><h3 class="h-md">2. You get</h3><p>One page: a score for each channel and three quick wins. If you gave us an email, keep an eye on your spam folder too.</p></li>
+        <li><h3 class="h-md">3. You decide</h3><p>Fix the quick wins yourself, or ask us to take it on. No pressure either way.</p></li>
+      </ol>
     </div>
-    <ol class="lp-steps">
-      <li class="lp-step">
-        <h3 class="ms-headline">We check <svg aria-hidden="true"><use href="#i-arrow"/></svg></h3>
-        <p>Your website, Google profile, search, socials, AI answers, and whether your details match everywhere.</p>
-      </li>
-      <li class="lp-step">
-        <h3 class="ms-headline">You get <svg aria-hidden="true"><use href="#i-arrow"/></svg></h3>
-        <p>One page: a score for each channel and three quick wins. If you gave us an email, keep an eye on your spam folder too.</p>
-      </li>
-      <li class="lp-step">
-        <h3 class="ms-headline">You decide</h3>
-        <p>Fix the quick wins yourself, or ask us to take it on. No pressure either way.</p>
-      </li>
-    </ol>
   </section>
 </main>
 
-<footer class="ms-section--ink lp-foot">
-  <div class="ms-wrap">
-    <div class="lp-foot__row">
-      <a class="ms-logo" href="./"><img src="../brand/svg/logo-horizontal-on-dark.svg" alt="Modal Studio" width="2379" height="786"></a>
-      <a class="ms-btn ms-btn--sm" href="./#check">Check another business</a>
-    </div>
-    <div class="lp-foot__row">
-      <p>Marketing, websites and follow-up for small business. Melbourne, Australia. <a class="ms-link" href="mailto:modalstudioau@gmail.com">modalstudioau@gmail.com</a></p>
-      <p>© 2026 Modal Studio</p>
-    </div>
+<footer class="foot">
+  <div class="wrap foot__row">
+    <a href="./"><img src="img/logo.svg" alt="Modal Studio home" width="969" height="240"></a>
+    <p>Marketing, websites and follow-up for small business. Melbourne, Australia.</p>
+    <a class="foot__mail" href="mailto:modalstudioau@gmail.com">modalstudioau@gmail.com</a>
+    <p>© 2026 Modal Studio</p>
   </div>
 </footer>
 
