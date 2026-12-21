@@ -18,7 +18,7 @@ CELL, W, SRC_H = 4, 720, 348
 DROP = 78                  # rows of sky removed from the top
 H = SRC_H - DROP
 INK, BLUE, WHITE = (18, 19, 23), (39, 97, 233), (255, 255, 255)
-CLOUD = (42, 88, 196)      # the glow: a step quieter than the brand blue
+CLOUD = (32, 68, 156)      # the glow: well below the brand blue, so the M stands clear of it
 M_TOP, M_H = 44, 96        # the M, in cells
 
 src = np.array(Image.open(HERE / 'hero-source.png').convert('RGB').resize((W, SRC_H), Image.NEAREST))
@@ -79,16 +79,15 @@ tram[294:301, 152:268] = True                    # shadow and rail
 save(src[DROP:], tram[DROP:], 'tram.png')
 
 # ---- The M ------------------------------------------------------------------
-# Vector, so it stays crisp against the pixel street. Slightly softer than the
-# brand blue and pure white, which glare at this size on a blue cloud.
+# Vector, so it stays crisp against the pixel street. Same shapes and colours as
+# img/logo.svg, with nothing added.
 svg = (HERE.parent / 'img' / 'favicon.svg').read_text(encoding='utf-8')
 blue, white_ = re.findall(r' d="([^"]+)"', svg)
 scale = M_H / 235.5
 (OUT / 'mark.svg').write_text(
     f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
     f'<g transform="translate({W / 2 - 273.5 * scale / 2:.2f} {M_TOP}) scale({scale:.4f})" fill-rule="evenodd">'
-    f'<path fill="#121317" stroke="#121317" stroke-width="7" stroke-linejoin="round" d="{blue}{white_}"/>'
-    f'<path fill="#5B86E0" d="{blue}"/><path fill="#F1F4FB" d="{white_}"/></g></svg>', encoding='utf-8')
+    f'<path fill="#2761E9" d="{blue}"/><path fill="#FFFFFF" d="{white_}"/></g></svg>', encoding='utf-8')
 
 # ---- Glow and stars ---------------------------------------------------------
 bayer = np.array([[0]])

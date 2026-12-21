@@ -158,7 +158,7 @@
     limit[cell] = (order + 0.5) / 64;
   }
 
-  /* ---- The hero cloud breathes: the same dithered glow as glow.png, redrawn a few times a second ---- */
+  /* ---- The hero cloud breathes: the same dithered glow as glow.png, swelling very slightly ---- */
   var glow = document.querySelector('.scene__glow');
   var canvas = document.createElement('canvas');
   var ctx = glow && !calm && 'IntersectionObserver' in window && canvas.getContext('2d');
@@ -167,20 +167,21 @@
     canvas.width = W; canvas.height = H; canvas.className = 'scene__glow';
     var frame = ctx.createImageData(W, ROWS);
     var px = new Uint32Array(frame.data.buffer);
-    var DOT = 0xFFC4582A; /* #2A58C4, stored as ABGR */
-    var dist = new Float32Array(W * ROWS), waveX = new Float32Array(W);
+    var DOT = 0x9C4420; /* #20449C, stored as BGR */
+    var dist = new Float32Array(W * ROWS);
     var i, x, y;
     for (y = 0; y < ROWS; y++) for (x = 0; x < W; x++) dist[y * W + x] = Math.hypot((x - 360) / 305, (y - 96.8) / 125);
 
     var draw = function (s) {
-      var breath = Math.sin(s * Math.PI * 2 / 9); /* one breath every 9 seconds */
-      var reach = 1 / (1.04 + 0.09 * breath), peak = 0.6 + 0.06 * breath;
-      for (x = 0; x < W; x++) waveX[x] = 0.07 * Math.sin(x * 0.019 + s * 0.28) + 0.05 * Math.sin(x * 0.043 - s * 0.2);
+      var breath = Math.sin(s * Math.PI * 2 / 14); /* one breath every 14 seconds */
+      var reach = 1 / (1 + 0.045 * breath), peak = 0.6 + 0.03 * breath;
       for (y = 0, i = 0; y < ROWS; y++) {
-        var waveY = 0.06 * Math.sin(y * 0.055 - s * 0.24), row = (y & 7) << 3;
+        var row = (y & 7) << 3;
         for (x = 0; x < W; x++, i++) {
-          var near = 1 - dist[i] * reach + waveX[x] + waveY;
-          px[i] = near > 0 && peak * near * (0.45 + 0.55 * near) > limit[row | (x & 7)] ? DOT : 0;
+          var near = 1 - dist[i] * reach;
+          /* Dots fade in and out over a narrow band instead of switching, so the cloud never flickers. */
+          var lit = near > 0 ? (peak * near * (0.45 + 0.55 * near) - limit[row | (x & 7)]) * 25 + 0.5 : 0;
+          px[i] = lit <= 0 ? 0 : (lit >= 1 ? 255 : lit * 255) << 24 | DOT;
         }
       }
       ctx.putImageData(frame, 0, 0);
