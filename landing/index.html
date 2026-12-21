@@ -57,15 +57,45 @@
       </div>
       <div class="check__bar" data-step="2" hidden>
         <label class="check__field" for="hc-contact"><span>Email or mobile, for your results</span>
-          <input id="hc-contact" name="contact" type="text" inputmode="email" autocomplete="email" placeholder="Where to send the check" aria-describedby="hc-error"></label>
+          <input id="hc-contact" name="contact" type="text" inputmode="email" autocomplete="email" placeholder="Where to send the check" aria-describedby="hc-step hc-error"></label>
         <button class="check__btn" type="submit">Send me the check</button>
+      </div>
+      <div class="check__step" data-step-info hidden>
+        <p id="hc-step">Step 2 of 2 for <strong data-step-name></strong></p>
+        <button class="check__back" type="button" data-back>Change details</button>
       </div>
       <p class="check__error" id="hc-error" role="alert" data-error hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 10v4.5M12 17v.6" stroke="currentColor" stroke-width="2.4"/></svg><span></span></p>
     </form>
       </div>
       <p class="hero__note">Free, no obligation. We only use your details to send your check.</p>
     </div>
-    <img class="hero__art" src="img/hero.png" alt="The Modal Studio M over a Melbourne shopping strip at night, with a tram passing lit shopfronts" width="2880" height="1392" fetchpriority="high">
+    <div class="scene" role="img" aria-label="The Modal Studio M glowing over a Melbourne shopping strip at night, with a tram stopped outside lit shopfronts">
+      <img class="scene__stars" src="img/hero/stars.png" alt="" width="2880" height="1080">
+      <img class="scene__glow" src="img/hero/glow.png" alt="" width="2880" height="1080">
+      <img class="scene__mark" src="img/hero/mark.svg" alt="" width="720" height="270" fetchpriority="high">
+      <img class="scene__street" src="img/hero/street.png" alt="" width="2880" height="1080" fetchpriority="high">
+      <img class="scene__lights" src="img/hero/lights.png" alt="" width="2880" height="1080">
+      <img class="scene__tram" src="img/hero/tram.png" alt="" width="2880" height="1080">
+    </div>
+    <script>
+      /* The scene is finished by default. This holds it dark until the layers have loaded and it is on screen, then plays it once. */
+      (function (scene) {
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        scene.classList.add('is-waiting');
+        var watch = function () {
+          if (!scene) return;
+          var el = scene; scene = null;
+          var io = new IntersectionObserver(function (entries) {
+            if (!entries.some(function (e) { return e.isIntersecting; })) return;
+            io.disconnect();
+            el.classList.replace('is-waiting', 'is-playing');
+          }, { rootMargin: '0px 0px -30% 0px' });
+          io.observe(el);
+        };
+        Promise.all(Array.prototype.map.call(scene.querySelectorAll('img'), function (img) { return img.decode(); })).then(watch, watch);
+        setTimeout(watch, 3000);
+      })(document.querySelector('.scene'));
+    </script>
   </section>
 
   <section class="jobs" id="path" aria-labelledby="path-title">
@@ -77,7 +107,7 @@
     </div>
     <ul class="jobs__grid">
     <li class="job">
-      <img src="img/found.png" alt="A map pin standing over a suburb of rooftops" width="960" height="1200" loading="lazy">
+      <div class="job__art"><img src="img/found.png" alt="A map pin standing over a suburb of rooftops" width="960" height="1200" loading="lazy"></div>
       <div class="job__text">
         <h3 class="h-lg">Be found</h3>
         <p class="lede">Show up when someone nearby searches for what you do.</p>
@@ -85,7 +115,7 @@
       </div>
     </li>
     <li class="job">
-      <img src="img/chosen.png" alt="One brightly lit shop on a dark street, with five stars above it" width="960" height="1200" loading="lazy">
+      <div class="job__art"><img src="img/chosen.png" alt="One brightly lit shop on a dark street, with five stars above it" width="960" height="1200" loading="lazy"></div>
       <div class="job__text">
         <h3 class="h-lg">Be chosen</h3>
         <p class="lede">Look like the obvious pick once they've found you.</p>
@@ -93,7 +123,7 @@
       </div>
     </li>
     <li class="job">
-      <img src="img/kept.png" alt="A counter bell ringing" width="960" height="1200" loading="lazy">
+      <div class="job__art"><img src="img/kept.png" alt="A counter bell ringing" width="960" height="1200" loading="lazy"></div>
       <div class="job__text">
         <h3 class="h-lg">Be kept</h3>
         <p class="lede">Answer every enquiry fast, then bring customers back.</p>
@@ -201,14 +231,20 @@
       </div>
       <div class="check__bar" data-step="2" hidden>
         <label class="check__field" for="hc2-contact"><span>Email or mobile, for your results</span>
-          <input id="hc2-contact" name="contact" type="text" inputmode="email" autocomplete="email" placeholder="Where to send the check" aria-describedby="hc2-error"></label>
+          <input id="hc2-contact" name="contact" type="text" inputmode="email" autocomplete="email" placeholder="Where to send the check" aria-describedby="hc2-step hc2-error"></label>
         <button class="check__btn" type="submit">Send me the check</button>
+      </div>
+      <div class="check__step" data-step-info hidden>
+        <p id="hc2-step">Step 2 of 2 for <strong data-step-name></strong></p>
+        <button class="check__back" type="button" data-back>Change details</button>
       </div>
       <p class="check__error" id="hc2-error" role="alert" data-error hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 10v4.5M12 17v.6" stroke="currentColor" stroke-width="2.4"/></svg><span></span></p>
     </form>
     <p>Free. One page. Every channel. Plain English.</p>
   </section>
 </main>
+
+<div class="stick"><a class="btn" href="#check" data-focus-check>Free health check</a></div>
 
 <footer class="foot">
   <div class="wrap foot__row">

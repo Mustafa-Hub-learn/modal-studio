@@ -47,11 +47,34 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .lede { font-size: 1.1875rem; line-height: 1.5; text-wrap: pretty; }
 .soft { color: var(--soft); }
 
-/* ---- Buttons --------------------------------------------------------- */
-.btn, .check__btn { font: 600 1rem/1.5 var(--text); color: var(--white); background: var(--blue); border: 0; border-radius: 2px; text-decoration: none; cursor: pointer; transition: background-color 160ms, color 160ms; }
-.btn { display: inline-block; padding: 0.625rem 1rem; white-space: nowrap; }
-.btn--lg { font-size: 1.125rem; padding: 0.875rem 1.75rem; }
-.btn:hover, .check__btn:hover { background: var(--white); color: var(--ink); }
+/* ---- Buttons: next stop ---------------------------------------------- */
+/* A light button with an arrow tile. On hover the arrow pulls out and the next one rolls in. */
+.btn, .check__btn {
+  --face: #F1F4FB; --label: var(--ink); --tile: var(--blue); --size: 2rem;
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: 0 0.375rem 0 1rem;
+  border: 0; border-radius: 2px; background: var(--face); color: var(--label);
+  font: 600 1rem/1.5 var(--text); text-align: left; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.btn::after, .check__btn::after {
+  content: ""; flex: none; width: var(--size); height: var(--size); border-radius: 1px;
+  background: var(--tile) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23fff' stroke-width='2.5'%3E%3Cpath d='M8 16h15M17 9.5l6.5 6.5-6.5 6.5'/%3E%3C/svg%3E") 0 0 / var(--size) var(--size) repeat-x;
+  transition: background-position 320ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.btn--lg { --size: 2.5rem; min-height: 3.5rem; padding: 0 0.625rem 0 1.5rem; font-size: 1.125rem; }
+.top .btn { --face: transparent; --label: var(--white); --tile: transparent; box-shadow: inset 0 0 0 2px var(--line); } /* one main button per screen: the form leads */
+@media (hover: hover) and (pointer: fine) { .btn:hover::after, .check__btn:hover::after { background-position-x: var(--size); } }
+.btn:active, .check__btn:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) { .btn, .check__btn, .btn::after, .check__btn::after { transition: none; } }
+
+/* Phones: the free check stays in thumb reach whenever neither form is on screen (landing.js). */
+.stick { display: none; }
+@media (max-width: 760px) {
+  .stick { display: block; position: fixed; z-index: 20; inset: auto 0 0; padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom)); background: var(--ink); border-top: 1px solid var(--line); transform: translateY(100%); visibility: hidden; transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s 250ms; }
+  .stick.is-on { transform: none; visibility: visible; transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .stick .btn { --size: 2.5rem; display: flex; min-height: 3.5rem; padding: 0 0.625rem 0 1.5rem; font-size: 1.125rem; }
+}
+@media (prefers-reduced-motion: reduce) { .stick, .stick.is-on { transition: none; } }
 
 /* ---- Header ---------------------------------------------------------- */
 .top { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 1.5rem; padding: 1.25rem var(--gutter); }
@@ -60,7 +83,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .top__links a:hover { text-decoration: underline; }
 .top__logo img { width: auto; height: 3rem; }
 .top__cta { text-align: right; }
-@media (max-width: 1040px) {
+@media (max-width: 1180px) {
   .top { grid-template-columns: 1fr auto; row-gap: 0.25rem; }
   .top__logo { order: 1; }
   .top__cta { order: 2; }
@@ -77,16 +100,45 @@ a { color: inherit; text-underline-offset: 0.2em; }
 }
 
 /* ---- Hero ------------------------------------------------------------ */
-.hero { overflow: hidden; }
+.hero { overflow: clip; }
 .hero__text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1.625rem; padding: 2.75rem var(--gutter) 0; text-align: center; }
 .hero__title { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.26em; font-size: min(9vw, 11rem); }
 .hero__lede { max-width: 41rem; }
 .hero__check { width: 100%; display: flex; justify-content: center; }
 .hero__note { margin-top: -0.625rem; padding: 0.25rem 1rem; background: var(--ink); color: var(--soft); font-size: 1rem; }
-.hero__art { width: 100%; margin-top: max(-5.25rem, -5vw); }
+
+/* The street scene: six same-size layers from art/build-hero.py, stacked. 720 x 270 cells. */
+.scene { display: grid; width: 100%; margin-top: max(-5.25rem, -5vw); }
+.scene > * { grid-area: 1 / 1; min-width: 0; width: 100%; }
+.scene img, .scene canvas { display: block; width: 100%; }
+.scene canvas { height: auto; image-rendering: pixelated; }
+.scene__street, .scene__lights { z-index: 1; } /* the M sets behind these */
+.scene__tram { z-index: 2; }
+
+/* Plays once on its own clock, about four seconds, then only the cloud keeps moving. Everything moves in whole steps so it stays pixel art. */
+.scene.is-waiting .scene__mark { opacity: 0.12; }
+.scene.is-waiting :is(.scene__glow, .scene__lights, .scene__tram) { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-playing .scene__mark { animation: neon 700ms 150ms steps(1) backwards; }
+  .is-playing .scene__glow { animation: glow 900ms 700ms steps(12) backwards; }
+  .is-playing .scene__lights { animation: lights 1200ms 900ms steps(18) backwards; }
+  .is-playing .scene__tram { animation: tram 2900ms 1200ms backwards; }
+}
+@keyframes neon { 0% { opacity: 0.12; } 20% { opacity: 0.8; } 38% { opacity: 0.12; } 70% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes glow { from { clip-path: circle(0% at 50% 36%); } to { clip-path: circle(76% at 50% 36%); } }
+@keyframes lights { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+/* 1% = 7.2 cells. The hops shorten from 9 cells to 1 as the tram brakes. */
+@keyframes tram {
+  0% { transform: translateX(-38.75%); animation-timing-function: steps(20); }
+  45% { transform: translateX(-13.75%); animation-timing-function: steps(11); }
+  70% { transform: translateX(-4.5833%); animation-timing-function: steps(8); }
+  88% { transform: translateX(-1.25%); animation-timing-function: steps(9); }
+  100% { transform: translateX(0); }
+}
 @media (max-width: 760px) {
   .hero__title { flex-direction: column; align-items: center; font-size: 23vw; }
-  .hero__art { width: 200%; max-width: none; margin: -1.25rem 0 0 -50%; }
+  .scene { width: 260%; margin: 0 0 0 -80%; }
+  .scene__tram { translate: 12.5%; } /* stops further along the street, where a phone can see it */
 }
 
 /* ---- Health-check form (two steps, see landing.js) ------------------- */
@@ -99,19 +151,30 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .check__field input::placeholder { color: #A9AEBD; opacity: 1; }
 .check__field:focus-within { outline: 3px solid var(--focus); outline-offset: -3px; }
 .check__field:has([aria-invalid="true"]) { outline: 3px solid currentColor; outline-offset: -3px; }
-.check__btn { flex: 1 0 12.5rem; font-size: 1.125rem; padding: 1.125rem 1.5rem; border-radius: 0; }
-.check__btn[aria-busy="true"] { opacity: 0.7; cursor: progress; pointer-events: none; }
-.check__btn[aria-busy="true"]::after { content: "…"; }
+.check__btn { --size: 2.5rem; flex: 1 0 12.5rem; min-height: 3.75rem; padding: 0 0.625rem 0 1.5rem; border-radius: 0; font-size: 1.125rem; }
+.check__btn:focus-visible { outline: 3px solid var(--blue); outline-offset: -6px; }
+.check--light .check__btn:focus-visible { outline-color: var(--white); }
+/* While it sends, the arrows keep rolling. */
+.check__btn[aria-busy="true"] { cursor: progress; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .check__btn[aria-busy="true"]::after { animation: roll 700ms linear infinite; } }
+@media (prefers-reduced-motion: reduce) { .check__btn[aria-busy="true"] { opacity: 0.7; } }
+@keyframes roll { to { background-position-x: var(--size); } }
 .check__error { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; padding: 0.5rem 0.875rem; background: var(--white); color: var(--ink); font-size: 1rem; font-weight: 600; border-radius: 2px; }
 .check__error svg { flex: none; width: 1.2em; height: 1.2em; }
 
+.check__step { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; margin-top: 0.5rem; padding: 0 0.875rem; background: var(--ink); color: var(--soft); font-size: 1rem; }
+.check__step p { min-width: 0; overflow-wrap: anywhere; }
+.check__step strong { color: var(--white); font-weight: 600; }
+.check__back { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--white); font: 600 1rem/1.5 var(--text); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.check__back:disabled { opacity: 0.6; cursor: default; }
+
+.check--light .check__step { background: none; color: var(--white); padding-inline: 0; }
 .check--light .check__bar { background: var(--white); border-color: var(--white); color: var(--ink); }
 .check--light .check__field span { color: #4A4F60; }
 .check--light .check__field input::placeholder { color: #5F6577; }
 .check--light .check__field + .check__field { box-shadow: -1px 0 0 var(--soft), 0 -1px 0 var(--soft); }
 .check--light .check__field:focus-within { outline-color: var(--ink); }
-.check--light .check__btn { background: var(--ink); }
-.check--light .check__btn:hover { background: var(--line); color: var(--white); }
+.check--light .check__btn { --face: var(--ink); --label: var(--white); }
 
 /* ---- Sections -------------------------------------------------------- */
 .section { padding-block: clamp(4.5rem, 8vw, 7rem); }
@@ -132,6 +195,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 /* ---- Three jobs ------------------------------------------------------ */
 .jobs { padding-top: clamp(3.5rem, 5vw, 4.5rem); }
 .jobs__grid { display: grid; }
+.job__art { overflow: clip; }
 .job img { width: 100%; }
 .job__text { display: grid; gap: 0.875rem; padding: 2rem var(--gutter) clamp(3.5rem, 5.5vw, 5rem); }
 .job__text p { max-width: 21.5rem; }
@@ -192,3 +256,41 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .foot img { width: auto; height: 3.5rem; }
 .foot__mail { color: var(--white); font-weight: 600; padding-block: 0.625rem; text-decoration: none; }
 .foot__mail:hover { text-decoration: underline; }
+
+/* ---- Scroll: coming into focus --------------------------------------- */
+/* Only the section headings and the three pictures follow the scrollbar, and only slightly. The hero runs
+   on its own clock, and lists settle in once as they arrive (landing.js). Reduced motion: all still. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .head > .h-xl, .about__text > .h-xl, .close__title { animation: focus-up linear backwards; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+    .job img, .job canvas { animation: resolve linear backwards; animation-timeline: view(); animation-range: entry 0% cover 36%; }
+  }
+}
+@keyframes focus-up { from { opacity: 0.3; filter: blur(4px); translate: 0 1rem; } }
+@keyframes resolve { from { opacity: 0.6; filter: blur(8px); scale: 1.06; } }
+
+/* ---- Below the hero: the pictures live and the check runs ------------- */
+/* landing.js adds .moves only when motion is welcome, so without it everything simply shows finished. */
+.job canvas { display: block; width: 100%; height: auto; }
+.fade.is-live { background: none; overflow: clip; }
+.fade canvas { display: block; height: 112px; image-rendering: pixelated; }
+.moves .services li { border-color: transparent; }
+.moves .services li { position: relative; }
+.moves .services li::before { content: ""; position: absolute; inset: -1px 0 auto; height: 1px; background: var(--white); transform: scaleX(0); transform-origin: 0 0; transition: transform 900ms cubic-bezier(0.77, 0, 0.175, 1); }
+.moves .services li.is-in::before { transform: none; }
+.moves .score li { position: relative; isolation: isolate; }
+.moves .score li::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--blue); opacity: 0; transform: scaleX(0); transform-origin: 0 0; }
+.moves .score li.is-checking::before { opacity: 0.45; transform: none; transition: transform 620ms steps(24); }
+.moves .score li.is-done::before { transform: none; transition: opacity 350ms; }
+.moves .score .chip { position: relative; }
+.moves .score li.is-wait .chip, .moves .score li.is-checking .chip { background: transparent; border-color: var(--line); color: transparent; }
+.moves .score li.is-checking .chip::after { content: "Checking"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--white); }
+.moves .score li.is-done .chip { animation: land 260ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes land { from { transform: scale(1.12); } }
+.moves .plan li { position: relative; border-color: #D9DEEA; }
+.moves .plan li::before { content: ""; position: absolute; inset: -6px 0 auto; height: 6px; background: var(--blue); transform: scaleX(0); transform-origin: 0 0; }
+.moves .plan li.is-on::before { transform: none; transition: transform 700ms linear; }
+.moves .plan h3 { color: #6B7285; transition: color 250ms; }
+.moves .plan li.is-on h3 { color: var(--ink); }
+.moves .about__who li { color: #7F889F; transition: color 400ms; }
+.moves .about__who li.is-now { color: var(--white); }
